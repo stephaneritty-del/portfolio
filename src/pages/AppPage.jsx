@@ -7,8 +7,8 @@ import { apps } from '../content.js';
 export default function AppPage({ slug }) {
   const index = apps.findIndex((a) => a.slug === slug);
   const app = apps[index];
-  const prev = apps[(index - 1 + apps.length) % apps.length];
-  const next = apps[(index + 1) % apps.length];
+  const prev = apps[index - 1]; // none before the first app
+  const next = apps[index + 1]; // none after the last
 
   return (
     <>
@@ -63,12 +63,16 @@ export default function AppPage({ slug }) {
                 </a>
               )}
               <nav className="app-nav" aria-label="Other AI prototypes">
-                <a href={`/ai-apps/${prev.slug}`}>
-                  <span aria-hidden="true">←</span> Previous: {prev.title}
-                </a>
-                <a href={`/ai-apps/${next.slug}`}>
-                  Next: {next.title} <span aria-hidden="true">→</span>
-                </a>
+                {prev && (
+                  <a href={`/ai-apps/${prev.slug}`}>
+                    <span aria-hidden="true">←</span> Previous: {prev.title}
+                  </a>
+                )}
+                {next && (
+                  <a href={`/ai-apps/${next.slug}`}>
+                    Next: {next.title} <span aria-hidden="true">→</span>
+                  </a>
+                )}
               </nav>
             </div>
           </div>
