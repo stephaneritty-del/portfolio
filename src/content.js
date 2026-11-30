@@ -182,24 +182,37 @@ export const principles = [
 
 // Prototyping with AI: prototypes and test artifacts Stephane designs and builds himself.
 // Shown on the homepage (Work) and on /ai-apps.
-// `tip`: optional how-to-try note shown on the card
+// `slug`: the app's page, /ai-apps/<slug>
+// `tip`: optional how-to-try note shown on the app's page
+// `builtWith`, `build` and `learned`: optional tools line, "How I built it" paragraphs and [lesson, detail] pairs on the app's page
 // `video`: optional mp4/webm URL for preview (autoplay muted loop before clicking); `poster`: its still image
 // An app with a video but no `url` shows only the video (no live demo)
 // Order: Best apps first, experimental ones last
 export const apps = [
   {
     id: 'vitaleat',
+    slug: 'vitaleat',
     title: 'VitalEat',
     subtitle: 'Food intolerance finder for new parents',
     description:
       'Our baby was allergic to dairy, and it took us four months to find out. Four horrible months. I built VitalEat so new parents can spot a food intolerance sooner: log meals by voice, and it looks for patterns between food, symptoms, stress and sleep.',
     tags: ['AI/ML', 'Health tech', 'Voice interface'],
     url: 'https://vitaleat.vercel.app',
+    builtWith: 'Google AI Studio, Gemini 2.5 Flash',
+    build: [
+      'I built VitalEat in Google AI Studio with Gemini 2.5 Flash, at a time when building a real app with AI was still hard.',
+      'Every change I asked for, the AI rewrote the whole app. Anything that already worked could quietly break with the next request, so keeping the product heading in one direction, instead of drifting with each prompt, took constant attention.'
+    ],
+    learned: [
+      ['Structure beats model power.', 'A strong file structure and discipline, with a clear place for each part of the app and one change at a time, let a model of that generation build something real.'],
+      ['With AI, the hard part is the trajectory, not the code.', 'The tool will happily rewrite everything. Knowing where the product is going, and holding it there, stays a human job.']
+    ],
     video: null, // Add video URL here (e.g., '/videos/vitaleat-demo.mp4')
     status: 'Prototype'
   },
   {
     id: 'healthx',
+    slug: 'connected-health-platform',
     title: 'Connected Health Platform',
     subtitle: 'Dual-sided: enterprise dashboard + patient app',
     description:
@@ -211,6 +224,7 @@ export const apps = [
   },
   {
     id: 'plusplus',
+    slug: 'cross-invasion',
     title: 'Cross Invasion',
     subtitle: 'Co-created with my son',
     description:
@@ -223,6 +237,7 @@ export const apps = [
   },
   {
     id: 'ressentis',
+    slug: 'ressentis',
     title: 'Ressentis',
     subtitle: 'Emotion tracker & journal',
     description:
@@ -234,6 +249,7 @@ export const apps = [
   },
   {
     id: 'factuai',
+    slug: 'factuai',
     title: 'FactuAI',
     subtitle: 'Fact-checking that teaches us to doubt, and to open our minds',
     description:
@@ -245,6 +261,7 @@ export const apps = [
   },
   {
     id: 'winecard',
+    slug: 'winecard-selector',
     title: 'WineCard Selector',
     subtitle: 'Your pocket sommelier',
     description:
@@ -256,6 +273,7 @@ export const apps = [
   },
   {
     id: 'lumi',
+    slug: 'lumi',
     title: 'Lumi',
     subtitle: 'Ikigai coach',
     description:
@@ -267,6 +285,7 @@ export const apps = [
   },
   {
     id: 'missionmot',
+    slug: 'missionmot',
     title: 'MissionMot',
     subtitle: 'Social dinner game',
     description:

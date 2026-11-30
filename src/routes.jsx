@@ -1,8 +1,9 @@
 import Home from './pages/Home.jsx';
 import CasePage from './pages/CasePage.jsx';
 import AppsPage from './pages/AppsPage.jsx';
+import AppPage from './pages/AppPage.jsx';
 import NotFound from './pages/NotFound.jsx';
-import { cases, ROLE } from './content.js';
+import { cases, apps, ROLE } from './content.js';
 
 // Every page of the site. prerender.js turns each one into a static HTML file,
 // and main.jsx picks the matching one in the browser.
@@ -28,7 +29,14 @@ export const routes = [
     title: 'AI prototypes | Stephane Ritty',
     description: 'Prototyping with AI: prototypes and cheap test artifacts Stephane Ritty designs and builds himself to validate assumptions. VitalEat, Cross Invasion, WineCard Selector and more.',
     render: () => <AppsPage />
-  }
+  },
+  ...apps.map((a) => ({
+    path: `/ai-apps/${a.slug}`,
+    file: `ai-apps/${a.slug}.html`,
+    title: `${a.title}, an AI prototype | Stephane Ritty`,
+    description: `${a.title}: ${a.subtitle}. ${a.description}`.slice(0, 300),
+    render: () => <AppPage slug={a.slug} />
+  }))
 ];
 
 export const notFound = {

@@ -51,11 +51,8 @@ export function startTracking() {
       track('contact_clicked', { method: 'linkedin', placement: placement(link), seconds_on_page: secondsSince(start) });
     }
 
-    const app = e.target.closest('.app-item');
-    if (app) {
-      const name = app.querySelector('.app-title')?.textContent;
-      if (e.target.closest('button')) track('app_previewed', { app: name });
-      else if (link) track('app_played', { app: name });
+    if (link?.hasAttribute('data-app-play')) {
+      track('app_played', { app: document.querySelector('h1')?.textContent, placement: link.closest('.app-demo') ? 'phone caption' : 'button' });
     }
   });
 
@@ -69,6 +66,15 @@ export function startTracking() {
     onceVisible(document.querySelector('.case-next'), 0.5, () =>
       track('story_read', { story, title, seconds_on_page: secondsSince(start) })
     );
+  }
+
+  // An AI prototype's own page
+  if (path.startsWith('/ai-apps/')) {
+    const ref = document.referrer && new URL(document.referrer);
+    track('app_page_opened', {
+      app: document.querySelector('h1')?.textContent,
+      from: ref && ref.host === window.location.host ? ref.pathname : 'outside'
+    });
   }
 
   // Homepage: how far down people get (a section counts as reached once its heading is fully on screen)

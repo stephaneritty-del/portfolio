@@ -104,7 +104,7 @@ export default function Home() {
           <ol className="work-list">
             {apps.map((a) => (
               <li key={a.id}>
-                <a href="/ai-apps" className="work-row">
+                <a href={`/ai-apps/${a.slug}`} className="work-row">
                   <span className="work-company">
                     AI prototype
                     <span className="work-type">{a.subtitle}</span>
@@ -113,7 +113,10 @@ export default function Home() {
                     <span className="work-title">{a.title}</span>
                     <span className="work-line">{a.description}</span>
                   </span>
-                  <span className="work-status">{a.status}</span>
+                  <span className="work-status">
+                    {a.status}
+                    <span className="work-cta">{a.url ? 'Try it' : 'Read more'}</span>
+                  </span>
                 </a>
               </li>
             ))}
