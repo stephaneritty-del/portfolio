@@ -591,21 +591,52 @@ a:focus-visible, button:focus-visible {
 .app-tip { margin: 0; max-width: 38em; padding-left: 12px; border-left: 2px solid var(--accent); font-size: 15px; line-height: 1.5; }
 .app-tags { margin: 0 0 8px; font-size: 13px; color: var(--faint); }
 
-/* One prototype's page: its story on the left, its live demo on the right */
-.app-page {
+/* One prototype's page, sized to fit a single screen below the site header (92px):
+   the story on the left, the live demo on the right with its phone frame scaled to the screen height */
+.app-screen {
+  --app-h: calc(100svh - 92px - 64px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 400px;
-  gap: 80px;
-  align-items: start;
-  padding: 0 var(--pad) var(--band-y);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(40px, 5vw, 80px);
+  align-items: center;
+  min-height: calc(100svh - 92px);
+  padding: 32px var(--pad);
+  border-bottom: 1px solid var(--line);
 }
-.app-page-solo { grid-template-columns: minmax(0, 1fr); }
-.app-page .case-body { width: auto; max-width: 880px; margin: 0; padding: 0; }
-.app-page .app-tip { margin-bottom: 16px; font-size: 16px; color: var(--text); }
-.app-page .app-open { margin-top: 24px; }
-.app-page .app-open a { color: var(--bg); text-decoration: none; }
-.case-hero .kicker a { color: inherit; }
-.case-hero .kicker a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.app-screen-solo { grid-template-columns: minmax(0, 880px); }
+.app-info { display: flex; flex-direction: column; gap: 16px; max-width: 820px; }
+/* Short laptop screens: tighten so the longest story still fits beside the phone */
+@media (max-height: 820px) and (min-width: 861px) {
+  .app-screen { --app-h: calc(100svh - 92px - 40px); padding: 20px var(--pad); }
+  .app-info { gap: 10px; }
+  .app-name { font-size: 42px; }
+  .app-story p { margin-bottom: 7px; font-size: 14.5px; line-height: 1.5; }
+  .app-story .app-lead { font-size: 16px; }
+  .app-story h2 { margin: 12px 0 4px; font-size: 19px; }
+}
+@media (max-height: 740px) and (min-width: 861px) {
+  .app-name { font-size: 36px; }
+  .app-story p { font-size: 14px; }
+  /* the label and the status line repeat what the story says: drop them when space is this short */
+  .app-info > .kicker, .app-meta { display: none; }
+}
+.app-info .kicker a { color: inherit; }
+.app-info .kicker a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.app-name { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; }
+.app-meta { margin: 0; gap: 8px 40px; }
+.app-meta dd { font-size: 15px; }
+.app-story p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.55; color: var(--muted); }
+.app-story .app-lead { font-size: 17px; color: var(--text); }
+.app-story strong { color: var(--text); font-weight: 600; }
+.app-story h2 { margin: 18px 0 6px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.2; }
+.app-story .app-tip { color: var(--text); }
+.app-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 6px; }
+.app-next { font-size: 15px; color: var(--faint); }
+.app-next:hover { color: var(--accent); }
+.app-screen .app-demo { position: static; gap: 10px; }
+.app-screen .phone-screen { height: min(780px, calc(var(--app-h) - 60px)); }
+.app-screen .phone { width: auto; aspect-ratio: auto; }
+.app-screen .phone-screen { width: calc(min(780px, calc(var(--app-h) - 60px)) * 0.467); }
 
 /* The live demo sits in a phone frame, since the apps are built for phones. */
 .app-demo { position: sticky; top: 32px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
@@ -676,7 +707,10 @@ a:focus-visible, button:focus-visible {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1100px) {
-  .apps-layout, .app-page { grid-template-columns: minmax(0, 1fr); gap: 64px; }
+  .apps-layout { grid-template-columns: minmax(0, 1fr); gap: 64px; }
+  /* On a phone the visitor is already on a phone: skip the frame and open the app with the button */
+  .app-screen { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 40px var(--pad) 56px; }
+  .app-screen .app-demo { display: none; }
   .app-demo { position: static; }
 }
 

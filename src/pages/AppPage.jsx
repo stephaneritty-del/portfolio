@@ -2,7 +2,8 @@ import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter, { ContactBand } from '../components/SiteFooter.jsx';
 import { apps } from '../content.js';
 
-// One AI prototype per page: what it is, how to try it, how it was built, with its own live demo.
+// One AI prototype per page, on a single screen: what it is and how it was built on the left,
+// its own live demo in a phone frame on the right.
 export default function AppPage({ slug }) {
   const index = apps.findIndex((a) => a.slug === slug);
   const app = apps[index];
@@ -12,55 +13,59 @@ export default function AppPage({ slug }) {
     <>
       <SiteHeader className="page-header" />
       <main>
-        <header className="case-hero">
-          <p className="kicker"><a href="/ai-apps">AI prototypes</a> · {app.subtitle}</p>
-          <h1 className="display-lg">{app.title}</h1>
-          <dl className="case-meta">
-            <div>
-              <dt>Status</dt>
-              <dd>{app.status}</dd>
-            </div>
-            {app.builtWith && (
+        <section className={`app-screen${app.url ? '' : ' app-screen-solo'}`}>
+          <div className="app-info">
+            <p className="kicker"><a href="/ai-apps">AI prototypes</a> · {app.subtitle}</p>
+            <h1 className="app-name">{app.title}</h1>
+            <dl className="case-meta app-meta">
               <div>
-                <dt>Built with</dt>
-                <dd>{app.builtWith}</dd>
+                <dt>Status</dt>
+                <dd>{app.status}</dd>
               </div>
-            )}
-            <div>
-              <dt>Topics</dt>
-              <dd>{app.tags.join(' · ')}</dd>
-            </div>
-          </dl>
-        </header>
+              {app.builtWith && (
+                <div>
+                  <dt>Built with</dt>
+                  <dd>{app.builtWith}</dd>
+                </div>
+              )}
+              <div>
+                <dt>Topics</dt>
+                <dd>{app.tags.join(' · ')}</dd>
+              </div>
+            </dl>
 
-        <div className={`app-page${app.url ? '' : ' app-page-solo'}`}>
-          <article className="case-body prose">
-            <p>{app.description}</p>
-            {app.tip && <p className="app-tip">{app.tip}</p>}
-            {app.url && (
-              <p className="app-open">
+            <div className="app-story">
+              <p className="app-lead">{app.description}</p>
+              {app.tip && <p className="app-tip">{app.tip}</p>}
+
+              {app.build && (
+                <>
+                  <h2>How I built it</h2>
+                  {app.build.map((p) => <p key={p}>{p}</p>)}
+                </>
+              )}
+
+              {app.learned && (
+                <>
+                  <h2>What I learned</h2>
+                  {app.learned.map(([lesson, detail]) => (
+                    <p key={lesson}><strong>{lesson}</strong> {detail}</p>
+                  ))}
+                </>
+              )}
+            </div>
+
+            <div className="app-actions">
+              {app.url && (
                 <a href={app.url} className="btn btn-accent" target="_blank" rel="noopener noreferrer" data-app-play>
                   Open {app.title} →
                 </a>
-              </p>
-            )}
-
-            {app.build && (
-              <>
-                <h2>How I built it</h2>
-                {app.build.map((p) => <p key={p}>{p}</p>)}
-              </>
-            )}
-
-            {app.learned && (
-              <>
-                <h2>What I learned</h2>
-                {app.learned.map(([lesson, detail]) => (
-                  <p key={lesson}><strong>{lesson}</strong> {detail}</p>
-                ))}
-              </>
-            )}
-          </article>
+              )}
+              <a href={`/ai-apps/${next.slug}`} className="app-next">
+                Next prototype: {next.title} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
 
           {app.url && (
             <div className="app-demo">
@@ -79,14 +84,7 @@ export default function AppPage({ slug }) {
               </p>
             </div>
           )}
-        </div>
-
-        <nav className="case-next" aria-label="Next AI prototype">
-          <span className="kicker">Next prototype</span>
-          <a href={`/ai-apps/${next.slug}`} className="display-md">
-            {next.title} <span aria-hidden="true">→</span>
-          </a>
-        </nav>
+        </section>
 
         <ContactBand />
       </main>
