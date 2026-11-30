@@ -222,15 +222,15 @@ export const apps = [
     // Confidential: the diagram shows the shape of the platform and what I owned, not how it works
     architecture: {
       players: [
-        { name: 'Doctors and specialists', owned: 'Mapped their entire process; user journeys, dashboards, adoption', challenge: 'Earn a place in a full clinical day' },
+        { name: 'Doctors and specialists', owned: 'Their full process map, journeys, dashboards, adoption', challenge: 'Earn a place in a full clinical day' },
         { name: 'Patient app', owned: 'Hook, onboarding, retention, voice to text', challenge: 'Daily use that lasts' },
         { name: 'RBO', owned: 'Go-to-market, the value case', challenge: 'Prove value to the organization that pays' }
       ],
       layers: [
         { name: 'Orchestration layer', owned: 'Action orchestration, LLM harness, agents', challenge: 'Every action has to serve two players at once' },
-        { name: 'Consented, structured data space', owned: 'Extraction pilot scope and KPIs, set with doctors; consent, health data transfer, MDR', challenge: 'Data people trust enough to share' }
+        { name: 'Consented, structured data space', owned: 'Extraction pilot scope and KPIs with doctors; consent, data transfer, MDR', challenge: 'Data people trust enough to share' }
       ],
-      across: 'Across all of it, I owned the company vision and strategy, and the product vision and strategy.',
+      across: 'Across it all, I owned the company and product vision and strategy.',
       core: 'The problem behind it all: every interaction has to solve a problem for two players at once, so that both keep coming back.'
     },
     url: null,

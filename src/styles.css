@@ -639,10 +639,10 @@ a:focus-visible, button:focus-visible {
 .app-story h2 { margin: 18px 0 6px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.2; }
 .app-story .app-tip { max-width: none; color: var(--text); }
 .arch { margin: 4px 0 8px; display: flex; flex-direction: column; gap: 10px; }
-.arch-players { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.arch-players { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 10px; }
 .arch-players .arch-block:nth-child(2) { border-color: var(--accent); }
 .arch-block { padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg-raised); }
-.arch-layer .arch-block { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 4px 20px; align-items: baseline; background: #26241F; }
+.arch-layer .arch-block { display: grid; grid-template-columns: 270px 1.5fr 1fr; gap: 4px 20px; align-items: baseline; background: #26241F; }
 .arch-block h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 19px; font-weight: 500; line-height: 1.2; }
 .arch-layer .arch-block h3 { margin: 0; }
 .arch-block p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
