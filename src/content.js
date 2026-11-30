@@ -238,7 +238,7 @@ export const apps = [
       items: [
         ['>10x', 'Productivity on manual patient data gathering, in the pilot with Switzerland\'s largest risk-bearing organisation'],
         ['95%', 'Accuracy of the AI pipeline in a double-blind test I designed, against 66.4% for clinicians'],
-        ['3 months', 'To build the pilot product, leading the engineering team'],
+        ['3 months', 'To build the pilot product, leading the engineering team: patient data compliant with GDPR and Swiss data-protection law, and a chatbot harness'],
         ['0 → 1', 'From a whiteboard and a rough idea to a vision, roadmap and working platform']
       ]
     },
