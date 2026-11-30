@@ -619,6 +619,13 @@ a:focus-visible, button:focus-visible {
   .app-story p { font-size: 14px; }
   /* the label and the status line repeat what the story says: drop them when space is this short */
   .app-info > .kicker, .app-meta { display: none; }
+  .app-story h2 { margin: 6px 0 2px; font-size: 18px; }
+  .app-story p { margin-bottom: 5px; line-height: 1.42; }
+  .app-story .app-lead { font-size: 15px; }
+  .app-info { gap: 8px; }
+  .app-screen { padding-top: 14px; padding-bottom: 14px; }
+  .app-info .app-name { font-size: 34px; line-height: 1.05; }
+  .app-actions .btn { padding-top: 10px; padding-bottom: 10px; }
 }
 .app-info .kicker a { color: inherit; }
 .app-info .kicker a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -629,7 +636,7 @@ a:focus-visible, button:focus-visible {
 .app-story .app-lead { font-size: 17px; color: var(--text); }
 .app-story strong { color: var(--text); font-weight: 600; }
 .app-story h2 { margin: 18px 0 6px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.2; }
-.app-story .app-tip { color: var(--text); }
+.app-story .app-tip { max-width: none; color: var(--text); }
 .app-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 6px; }
 .app-next { font-size: 15px; color: var(--faint); }
 .app-next:hover { color: var(--accent); }

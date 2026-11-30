@@ -228,9 +228,18 @@ export const apps = [
     title: 'Cross Invasion',
     subtitle: 'Co-created with my son',
     description:
-      'A fun game I built with my son. We\'re continuing to develop it together, combining game design with a father-son project.',
+      'A fun arcade game I built with my son, and we keep developing it together.',
     tags: ['Game design', 'Multiplayer', 'Family project'],
     url: 'https://plusplusinvasion.vercel.app/?lang=en',
+    builtWith: 'Claude Opus 5',
+    build: [
+      'My first game. The code was not the hard part; the gameplay was. It has to hook you from the first second to the end of a game, with progression and depth, while staying true to the game\'s idea and philosophy. I played it a lot to get the feel of it and tune it.',
+      'The depth is largely there, including a Pokémon-style market of ships with unique abilities. Some friction remains and some parts need fleshing out; with more time I will take it to the end point I have in mind. The goal was to learn to build a game, and to feel the pain of it.'
+    ],
+    learned: [
+      ['Hooking players is a craft of its own.', 'Each new mechanic has to add depth without betraying the original idea.'],
+      ['The hardest part is coming back to it as if for the first time.', 'After hundreds of rounds you can no longer feel what a new player feels.']
+    ],
     tip: 'Turn the sound on and play a few rounds, not just one. It starts simple and gets better wave after wave, as new stunts, bonuses and bosses come in.',
     video: null, // Add gameplay video here to catch attention!
     status: 'In development'
