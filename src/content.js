@@ -222,7 +222,7 @@ export const apps = [
     // Confidential: only what is cleared for a CV. No partner names, pricing, open deals or internal tools.
     architecture: {
       players: [
-        { name: 'Doctors and specialists', owned: 'Mapped their process; specified the practice portal and referrals', challenge: 'Less admin and better-prepared patients, in a full clinical day' },
+        { name: 'Doctors and specialists', owned: 'The relationship with them; mapped their process; specified their portal and referrals', challenge: 'Less admin and better-prepared patients, in a full clinical day' },
         { name: 'Patient app', owned: 'Product and design: master PRD, six epics, design system', built: 'A fully working app with Claude Code: auto-filled intake forms, doctor dashboard, e-diary, records chatbot…', challenge: 'Turn a hard care journey into single taps' },
         { name: 'Managed care (RBOs)', owned: 'The strategy to start with them, the pilot scope and KPIs, the commercial agreement', challenge: 'Structure their health data out of PDFs: the backbone of everything else' }
       ],
