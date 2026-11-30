@@ -603,7 +603,8 @@ a:focus-visible, button:focus-visible {
   padding: 32px var(--pad);
   border-bottom: 1px solid var(--line);
 }
-.app-screen-solo { grid-template-columns: minmax(0, 880px); }
+.app-screen-solo { grid-template-columns: minmax(0, 1fr); }
+.app-screen-solo .app-info { max-width: 1120px; }
 .app-info { display: flex; flex-direction: column; gap: 16px; max-width: 820px; }
 /* Short laptop screens: tighten so the longest story still fits beside the phone */
 @media (max-height: 820px) and (min-width: 861px) {

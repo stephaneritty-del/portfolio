@@ -274,8 +274,18 @@ export const apps = [
       'The goal is to beat fake news and bring facts back into public debate, at a speed and scale no human fact-checker can match. Most misleading claims aren\'t false. They\'re true in a frame chosen to mislead: a cherry-picked period, a percentage with no absolute number. FactuAI names the technique, asks you the question worth asking first, then shows the wider context. When values clash, it asks you to see the situation from the other side too. Several AI agents research, argue against each other and trace where a claim started; plain code, not the AI, scores the evidence.',
     tags: ['Multi-agent AI', 'Misinformation', 'Browser extension'],
     url: null,
+    builtWith: 'Claude Opus 5.5',
+    build: [
+      'The goal was to build a trusted zone on the internet, and to learn about evals along the way. It is also my first browser extension.',
+      'It is a very hard problem. Information is rarely simply right or wrong, and not every sentence can be checked. The first results were good, but the cost of running it made me stop, and the architecture is not the right one yet: making it fast and scalable needs deeper thinking.'
+    ],
+    learned: [
+      ['Truth is rarely a yes or a no.', 'Most claims sit between right and wrong, and many cannot be checked at all; the product has to say so honestly.'],
+      ['Cost is part of the design.', 'Good results were not enough: what each check costs decides whether the architecture can scale.'],
+      ['Harnessing AI was the real goal, and I got there.', 'Several agents working together, with plain code scoring their work, taught me how to make AI reliable rather than just impressive.']
+    ],
     video: null,
-    status: 'In development'
+    status: 'Paused'
   },
   {
     id: 'winecard',
