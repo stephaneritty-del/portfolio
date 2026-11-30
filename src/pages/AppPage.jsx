@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter, { ContactBand } from '../components/SiteFooter.jsx';
 import { apps } from '../content.js';
@@ -29,6 +30,47 @@ function Architecture({ players, layers, across, core }) {
   );
 }
 
+// The strategy behind a platform, as a few short cards
+function Strategy({ intro, cards, flywheel }) {
+  return (
+    <div className="strategy">
+      <p className="strategy-intro">{intro}</p>
+      <div className="strategy-cards">
+        {cards.map(([title, text]) => (
+          <div key={title} className="arch-block">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+        <div className="arch-block strategy-flywheel"><p>{flywheel}</p></div>
+      </div>
+    </div>
+  );
+}
+
+// Architecture and strategy each fit one screen, so they share it as two tabs
+function PlatformTabs({ architecture, strategy }) {
+  const [tab, setTab] = useState('role');
+  const tabs = [['role', 'My role and the architecture'], ['strategy', 'Vision and strategy']];
+  return (
+    <>
+      <div className="tabs" role="tablist" aria-label="About this platform">
+        {tabs.map(([id, label]) => (
+          <button key={id} type="button" role="tab" id={`tab-${id}`} aria-selected={tab === id} aria-controls={`panel-${id}`} onClick={() => setTab(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div role="tabpanel" id="panel-role" aria-labelledby="tab-role" hidden={tab !== 'role'}>
+        <Architecture {...architecture} />
+      </div>
+      <div role="tabpanel" id="panel-strategy" aria-labelledby="tab-strategy" hidden={tab !== 'strategy'}>
+        <Strategy {...strategy} />
+      </div>
+    </>
+  );
+}
+
 // One AI prototype per page, on a single screen: what it is and how it was built on the left,
 // its own live demo in a phone frame on the right.
 export default function AppPage({ slug }) {
@@ -41,7 +83,7 @@ export default function AppPage({ slug }) {
     <>
       <SiteHeader className="page-header" />
       <main>
-        <section className={`app-screen${app.url ? '' : ' app-screen-solo'}`}>
+        <section className={`app-screen${app.url ? '' : ' app-screen-solo'}${app.strategy ? ' app-screen-tabs' : ''}`}>
           <div className="app-info">
             <p className="kicker"><a href="/ai-apps">AI prototypes</a> · {app.subtitle}</p>
             <h1 className="app-name">{app.title}</h1>
@@ -66,7 +108,9 @@ export default function AppPage({ slug }) {
               <p className="app-lead">{app.description}</p>
               {app.tip && <p className="app-tip">{app.tip}</p>}
 
-              {app.architecture && <Architecture {...app.architecture} />}
+              {app.architecture && (app.strategy
+                ? <PlatformTabs architecture={app.architecture} strategy={app.strategy} />
+                : <Architecture {...app.architecture} />)}
 
               {app.build && (
                 <>

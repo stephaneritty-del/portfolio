@@ -184,6 +184,7 @@ export const principles = [
 // Shown on the homepage (Work) and on /ai-apps.
 // `slug`: the app's page, /ai-apps/<slug>
 // `tip`: optional how-to-try note shown on the app's page
+// `strategy`: optional vision and strategy cards, shown as a second tab beside the architecture
 // `architecture`: optional diagram (players on top, layers below) with what I owned and the challenge in each part
 // `builtWith`, `build` and `learned`: optional tools line, "How I built it" paragraphs and [lesson, detail] pairs on the app's page
 // `video`: optional mp4/webm URL for preview (autoplay muted loop before clicking); `poster`: its still image
@@ -232,6 +233,18 @@ export const apps = [
       ],
       across: 'Across it all, I owned the company and product vision and strategy, and a roadmap where each phase is earned: trust, return, breadth, ecosystem, network.',
       core: 'The problem behind it all: every interaction has to solve a problem for two players at once, so that both keep coming back.'
+    },
+    // The strategy I wrote, minus what can't be disclosed (funding, market sizes, pricing, names)
+    strategy: {
+      intro: 'The vision and strategy I wrote and aligned everyone on.',
+      cards: [
+        ['The problem', 'Healthcare is the most data-rich industry, and the most data-blind. Its data is fragmented across thousands of systems, unstructured, stale, and often cannot legally be used.'],
+        ['The vision', 'One layer for all of a person\'s health data: unified, structured by AI, living rather than a snapshot, and trusted, with the patient deciding who gets access.'],
+        ['Why now', 'AI can finally structure medical data at scale. Top-down national health records stalled. Costs are at breaking point. And regulation now mandates data portability and patient control.'],
+        ['How it spreads', 'Chronic patients are the wedge: the most specialists, the most fragmented records, the most pain. Doctors spread it: one shares data, the patient activates, the next specialist joins. Health systems follow.'],
+        ['How it compounds', 'Three products, one consented data layer: a vault for the person, dashboards for doctors, a communication layer between them. Every interaction makes it richer, and trust by design is the moat.']
+      ],
+      flywheel: 'The same data flywheel that built Google Maps, applied to healthcare.'
     },
     url: null,
     video: null,
