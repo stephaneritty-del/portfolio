@@ -314,9 +314,18 @@ export const apps = [
     title: 'Lumi',
     subtitle: 'Ikigai coach',
     description:
-      'Someone asked me to help him find his ikigai, the Japanese idea of a reason for being. Lumi is a coach that works through it with you: what you love, what you\'re good at, what the world needs and what you can be paid for.',
+      'Someone a bit lost in his life and career asked me to help him find his ikigai, the Japanese idea of a reason for being. Lumi is a coach that works through it with you: what you love, what you\'re good at, what the world needs and what you can be paid for.',
     tags: ['AI coach', 'Self-discovery'],
     url: 'https://ikig.vercel.app/',
+    builtWith: 'Gemini 3',
+    build: [
+      'I based it on scientific work on what ikigai means, and on its symbols. The hard part was speech-to-text on a phone: sampling rate, background noise and more, and finding the right settings took ages. Gemini 3 then turns everything you said into a wise answer, and honestly, LLMs are remarkably good at that.',
+      'It was my first system prompt and my first LLM harness: after giving your ikigai and a structured summary, the master becomes a chatbot that knows your story, with every chatbot guardrail and the voice of a sensei.'
+    ],
+    learned: [
+      ['Voice input was harder than the AI.', 'Clean speech-to-text on a phone took longer to get right than good answers from the model.'],
+      ['A harness turns a model into a character.', 'A system prompt, a clear structure and guardrails made the model a sensei, not a generic chatbot.']
+    ],
     video: null,
     status: 'Prototype'
   },
