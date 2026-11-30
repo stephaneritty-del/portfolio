@@ -223,7 +223,7 @@ export const apps = [
     architecture: {
       players: [
         { name: 'Doctors and specialists', owned: 'Their full process map, journeys, dashboards, adoption', challenge: 'Less admin and better-prepared patients, in a full clinical day' },
-        { name: 'Patient app', owned: 'A daily companion and a care record in one app; hook, onboarding, retention', challenge: 'A daily habit, for healthy people and chronic patients alike' },
+        { name: 'Patient app', owned: 'UI/UX and engagement mechanisms, with AI removing friction', built: 'A fully working app on par with MyChart; auto-filled intake; the waiting room as acquisition channel', challenge: 'Turn a hard care journey into a single tap' },
         { name: 'Managed care (RBOs)', owned: 'The strategy to start with them: they urgently need health data structured out of PDFs', challenge: 'Make that structured data the backbone of the data space and the patient app' }
       ],
       layers: [

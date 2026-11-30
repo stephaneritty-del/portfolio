@@ -4,11 +4,12 @@ import SiteFooter, { ContactBand } from '../components/SiteFooter.jsx';
 import { apps } from '../content.js';
 
 // The shape of a platform: the players side by side, the shared layers underneath them
-function Block({ name, owned, challenge }) {
+function Block({ name, owned, built, challenge }) {
   return (
     <div className="arch-block">
       <h3>{name}</h3>
       <p><span>I owned</span> {owned}</p>
+      {built && <p><span>I built</span> {built}</p>}
       <p><span>Challenge</span> {challenge}</p>
     </div>
   );
@@ -83,7 +84,7 @@ export default function AppPage({ slug }) {
     <>
       <SiteHeader className="page-header" />
       <main>
-        <section className={`app-screen${app.url ? '' : ' app-screen-solo'}${app.strategy ? ' app-screen-tabs' : ''}`}>
+        <section className={`app-screen${app.url ? '' : ' app-screen-solo'}${app.architecture ? ' app-screen-dense' : ''}`}>
           <div className="app-info">
             <p className="kicker"><a href="/ai-apps">AI prototypes</a> · {app.subtitle}</p>
             <h1 className="app-name">{app.title}</h1>
