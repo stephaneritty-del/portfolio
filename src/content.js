@@ -296,6 +296,15 @@ export const apps = [
       'A restaurant wine list gives you names, vintages and prices, but not what you need to choose. Photograph the list or a bottle and get the information that helps you decide.',
     tags: ['Computer vision', 'Web scraping', 'API integration'],
     url: 'https://winecardselctor.vercel.app',
+    builtWith: 'Gemini 3',
+    build: [
+      'In restaurants I kept watching my friends look up wine after wine to find the best deal, or the best match for the meal. So I built a fix, for fun.',
+      'It reads the wine list with OCR, then an LLM extracts each wine. I never ran it against a benchmark, but I checked it by eye on more than 30 wine lists and the extraction was never wrong. Later I added the option for anyone to use their own API key, or to pay for the service.'
+    ],
+    learned: [
+      ['Reading a messy wine list is now the easy part.', 'OCR plus an LLM got every wine right on every list I checked.'],
+      ['The structure is what makes the agent useful.', 'The hard part was the web research: it brings back information that has to be synthesized and stored in a structure you can retrieve from. That structure is what lets the agent do a decent job of filling it in.']
+    ],
     video: null,
     status: 'Live beta'
   },
