@@ -184,6 +184,7 @@ export const principles = [
 // Shown on the homepage (Work) and on /ai-apps.
 // `slug`: the app's page, /ai-apps/<slug>
 // `tip`: optional how-to-try note shown on the app's page
+// `scope`: optional [area, items] groups, for work that can only be described by what it covers
 // `builtWith`, `build` and `learned`: optional tools line, "How I built it" paragraphs and [lesson, detail] pairs on the app's page
 // `video`: optional mp4/webm URL for preview (autoplay muted loop before clicking); `poster`: its still image
 // An app with a video but no `url` shows only the video (no live demo)
@@ -218,6 +219,13 @@ export const apps = [
     description:
       'Leading product development for a large-scale health platform with interconnected B2B and B2C interfaces. Enterprise dashboard for healthcare providers, patient-facing mobile app, unified semantic layer for health data interoperability, and AI-powered intelligence across both sides. Currently under NDA.',
     tags: ['Health tech', 'Enterprise', 'B2B', 'B2C', 'AI/ML', 'Platform'],
+    // Confidential: the scope shows how much it covers without revealing how
+    scope: [
+      ['Product', ['Vision and mission', 'Strategy and roadmap', 'Medical device regulation (MDR)']],
+      ['Patient app', ['Hook and onboarding', 'Retention', 'Action orchestration', 'Consent']],
+      ['AI', ['LLM harness', 'Agents', 'Voice to text', 'Extraction pipeline']],
+      ['Care team side', ['Doctor dashboards', 'Doctor–patient connection', 'Health data transfer']]
+    ],
     url: null,
     video: null,
     status: 'In development - NDA'

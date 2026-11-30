@@ -39,6 +39,20 @@ export default function AppPage({ slug }) {
               <p className="app-lead">{app.description}</p>
               {app.tip && <p className="app-tip">{app.tip}</p>}
 
+              {app.scope && (
+                <>
+                  <h2>What it covers</h2>
+                  <div className="app-scope">
+                    {app.scope.map(([area, items]) => (
+                      <div key={area}>
+                        <h3>{area}</h3>
+                        <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+
               {app.build && (
                 <>
                   <h2>How I built it</h2>

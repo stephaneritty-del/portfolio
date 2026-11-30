@@ -638,6 +638,11 @@ a:focus-visible, button:focus-visible {
 .app-story strong { color: var(--text); font-weight: 600; }
 .app-story h2 { margin: 18px 0 6px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.2; }
 .app-story .app-tip { max-width: none; color: var(--text); }
+.app-scope { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 4px 0 10px; }
+.app-scope > div { padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-raised); }
+.app-scope h3 { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.app-scope ul { margin: 0; padding: 0; list-style: none; }
+.app-scope li { font-size: 15px; line-height: 1.6; color: var(--text); }
 .app-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 6px; }
 .app-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; }
 .app-nav a { color: var(--faint); }
