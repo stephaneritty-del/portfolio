@@ -346,6 +346,11 @@ export const apps = [
       'A dinner-party game. Each player gets a character and a rare word, and has to get the others to say it.',
     tags: ['Game design', 'Social', 'Real-time'],
     url: 'https://missionmot.vercel.app/?lang=en',
+    builtWith: 'Gemini 3',
+    build: [
+      'One of the first things I built, just to have fun with friends at the table. They came up with the game; I turned it into an app.',
+      'A deliberately simple game. It was practice: a way to get my hands on building with AI before VitalEat.'
+    ],
     video: null,
     status: 'Live'
   }
