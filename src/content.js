@@ -234,12 +234,10 @@ export const apps = [
       core: 'The problem behind it all: every interaction has to solve a problem for two players at once, so that both keep coming back.'
     },
     results: {
-      intro: 'Head of Product, Feb – Nov 2026. Pre-launch results, from pilots and validation tests.',
+      intro: 'Head of Product, Feb – Nov 2026. Results before launch, from the managed-care pilot and validation tests.',
       items: [
         ['~10x', 'Productivity on manual patient data gathering, in the pilot with Switzerland\'s largest risk-bearing organisation'],
         ['95%', 'Accuracy of the AI pipeline in a double-blind test I designed, against 66.4% for clinicians'],
-        ['Passed', 'Activation and retention thresholds in the patient pilot (2 doctors, 30 patients): activation ≥90%, day-7 retention ≥40%'],
-        ['0 of ~200', 'Chatbot answers flagged as incorrect by the doctors who reviewed them before release'],
         ['3 months', 'To build the pilot product, leading the engineering team'],
         ['0 → 1', 'From a whiteboard and a rough idea to a vision, roadmap and working platform']
       ]
