@@ -217,20 +217,20 @@ export const apps = [
     title: 'Connected Health Platform',
     subtitle: 'Dual-sided: enterprise dashboard + patient app',
     description:
-      'Leading product development for a large-scale health platform with interconnected B2B and B2C interfaces. Enterprise dashboard for healthcare providers, patient-facing mobile app, unified semantic layer for health data interoperability, and AI-powered intelligence across both sides. Currently under NDA.',
+      'I lead product for a large-scale health platform that connects patients, their doctors and the organizations that manage their care, with AI on every side. Confidential for now.',
     tags: ['Health tech', 'Enterprise', 'B2B', 'B2C', 'AI/ML', 'Platform'],
     // Confidential: the diagram shows the shape of the platform and what I owned, not how it works
     architecture: {
       players: [
-        { name: 'Doctors and specialists', owned: 'Their full process map, journeys, dashboards, adoption', challenge: 'Earn a place in a full clinical day' },
-        { name: 'Patient app', owned: 'Hook, onboarding, retention, voice to text', challenge: 'Daily use that lasts' },
-        { name: 'RBO', owned: 'Go-to-market, the value case', challenge: 'Prove value to the organization that pays' }
+        { name: 'Doctors and specialists', owned: 'Their full process map, journeys, dashboards, adoption', challenge: 'Less admin and better-prepared patients, in a full clinical day' },
+        { name: 'Patient app', owned: 'A daily companion and a care record in one app; hook, onboarding, retention', challenge: 'A daily habit, for healthy people and chronic patients alike' },
+        { name: 'Managed care (RBOs)', owned: 'Go-to-market: land with care networks, grow through every care interaction', challenge: 'Prove proactive care can scale' }
       ],
       layers: [
-        { name: 'Orchestration layer', owned: 'Action orchestration, LLM harness, agents', challenge: 'Every action has to serve two players at once' },
-        { name: 'Consented, structured data space', owned: 'Extraction pilot scope and KPIs with doctors; consent, data transfer, MDR', challenge: 'Data people trust enough to share' }
+        { name: 'Orchestration layer', owned: 'Action orchestration, grounded AI answers, agents', challenge: 'Every action has to serve two players at once' },
+        { name: 'Consented, structured data space', owned: 'Extraction pilot scope and KPIs with doctors; consent per purpose, MDR', challenge: 'Data people trust enough to share' }
       ],
-      across: 'Across it all, I owned the company and product vision and strategy.',
+      across: 'Across it all, I owned the company and product vision and strategy, and a roadmap where each phase is earned: trust, return, breadth, ecosystem, network.',
       core: 'The problem behind it all: every interaction has to solve a problem for two players at once, so that both keep coming back.'
     },
     url: null,
