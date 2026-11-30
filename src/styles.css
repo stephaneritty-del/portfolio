@@ -638,8 +638,9 @@ a:focus-visible, button:focus-visible {
 .app-story h2 { margin: 18px 0 6px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.2; }
 .app-story .app-tip { max-width: none; color: var(--text); }
 .app-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 6px; }
-.app-next { font-size: 15px; color: var(--faint); }
-.app-next:hover { color: var(--accent); }
+.app-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; }
+.app-nav a { color: var(--faint); }
+.app-nav a:hover { color: var(--accent); }
 .app-screen .app-demo { position: static; gap: 10px; }
 .app-screen .phone-screen { height: min(780px, calc(var(--app-h) - 60px)); }
 .app-screen .phone { width: auto; aspect-ratio: auto; }
