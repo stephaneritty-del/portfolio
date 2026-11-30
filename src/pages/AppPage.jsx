@@ -31,28 +31,27 @@ function Architecture({ players, layers, across, core }) {
   );
 }
 
-// The strategy behind a platform, as a few short cards
-function Strategy({ intro, cards, flywheel }) {
+// Headline results, as big numbers with a line of context each
+function Results({ intro, items }) {
   return (
-    <div className="strategy">
-      <p className="strategy-intro">{intro}</p>
-      <div className="strategy-cards">
-        {cards.map(([title, text]) => (
-          <div key={title} className="arch-block">
-            <h3>{title}</h3>
-            <p>{text}</p>
+    <div className="results">
+      <p className="results-intro">{intro}</p>
+      <div className="results-grid">
+        {items.map(([value, label]) => (
+          <div key={value} className="arch-block">
+            <span className="result-value">{value}</span>
+            <p>{label}</p>
           </div>
         ))}
-        <div className="arch-block strategy-flywheel"><p>{flywheel}</p></div>
       </div>
     </div>
   );
 }
 
-// Architecture and strategy each fit one screen, so they share it as two tabs
-function PlatformTabs({ architecture, strategy }) {
+// The role diagram and the results each fit one screen, so they share it as two tabs
+function PlatformTabs({ architecture, results }) {
   const [tab, setTab] = useState('role');
-  const tabs = [['role', 'My role and the architecture'], ['strategy', 'Vision and strategy']];
+  const tabs = [['role', 'My role and the architecture'], ['results', 'Results']];
   return (
     <>
       <div className="tabs" role="tablist" aria-label="About this platform">
@@ -65,8 +64,8 @@ function PlatformTabs({ architecture, strategy }) {
       <div role="tabpanel" id="panel-role" aria-labelledby="tab-role" hidden={tab !== 'role'}>
         <Architecture {...architecture} />
       </div>
-      <div role="tabpanel" id="panel-strategy" aria-labelledby="tab-strategy" hidden={tab !== 'strategy'}>
-        <Strategy {...strategy} />
+      <div role="tabpanel" id="panel-results" aria-labelledby="tab-results" hidden={tab !== 'results'}>
+        <Results {...results} />
       </div>
     </>
   );
@@ -109,8 +108,8 @@ export default function AppPage({ slug }) {
               <p className="app-lead">{app.description}</p>
               {app.tip && <p className="app-tip">{app.tip}</p>}
 
-              {app.architecture && (app.strategy
-                ? <PlatformTabs architecture={app.architecture} strategy={app.strategy} />
+              {app.architecture && (app.results
+                ? <PlatformTabs architecture={app.architecture} results={app.results} />
                 : <Architecture {...app.architecture} />)}
 
               {app.build && (

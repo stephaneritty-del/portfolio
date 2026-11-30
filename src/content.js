@@ -217,25 +217,36 @@ export const apps = [
     title: 'Connected Health Platform',
     subtitle: 'Dual-sided: enterprise dashboard + patient app',
     description:
-      'I lead product for a large-scale health platform that connects patients, their doctors and the organizations that manage their care, with AI on every side. Confidential for now.',
+      'As Head of Product, I took a health data company from a whiteboard to a working platform that connects patients, their doctors and managed-care organisations, with AI on every side. Confidential, so this shows my role and results, not the product.',
     tags: ['Health tech', 'Enterprise', 'B2B', 'B2C', 'AI/ML', 'Platform'],
-    // Confidential: the diagram shows the shape of the platform and what I owned, not how it works
+    // Confidential: only what is cleared for a CV. No partner names, pricing, open deals or internal tools.
     architecture: {
       players: [
-        { name: 'Doctors and specialists', owned: 'Their full process map, journeys, dashboards, adoption', challenge: 'Less admin and better-prepared patients, in a full clinical day' },
-        { name: 'Patient app', owned: 'UI/UX and engagement mechanisms, with AI removing friction', built: 'A fully working app on par with MyChart; auto-filled intake; the waiting room as acquisition channel', challenge: 'Turn a hard care journey into a single tap' },
-        { name: 'Managed care (RBOs)', owned: 'The strategy to start with them: they urgently need health data structured out of PDFs', challenge: 'Make that structured data the backbone of the data space and the patient app' }
+        { name: 'Doctors and specialists', owned: 'Mapped their process; specified the practice portal and referrals', challenge: 'Less admin and better-prepared patients, in a full clinical day' },
+        { name: 'Patient app', owned: 'Product and design: master PRD, six epics, design system', built: 'A fully working app with Claude Code: auto-filled intake forms, doctor dashboard, e-diary, records chatbot', challenge: 'Turn a hard care journey into a single tap' },
+        { name: 'Managed care (RBOs)', owned: 'The strategy to start with them, the pilot scope and KPIs, the commercial agreement', challenge: 'Structure their health data out of PDFs: the backbone of everything else' }
       ],
       layers: [
-        { name: 'Orchestration layer', owned: 'Action orchestration, grounded AI answers, agents', challenge: 'Every action has to serve two players at once' },
-        { name: 'Consented, structured data space', owned: 'Extraction pilot scope and KPIs with doctors; consent per purpose, MDR', challenge: 'Data people trust enough to share' }
+        { name: 'Orchestration layer', owned: 'Records-grounded chatbot, behavioural framework, AI safety', challenge: 'Every action has to serve two players at once' },
+        { name: 'Consented, structured data space', owned: 'AI pipeline scope, KPIs and validation; MDR line; privacy by design', challenge: 'Data people trust enough to share' }
       ],
       across: 'Across it all, I owned the company and product vision and strategy, and the roadmap.',
       core: 'The problem behind it all: every interaction has to solve a problem for two players at once, so that both keep coming back.'
     },
+    results: {
+      intro: 'Head of Product, Feb – Nov 2026. Pre-launch results, from pilots and validation tests.',
+      items: [
+        ['~10x', 'Productivity on manual patient data gathering, in the pilot with Switzerland\'s largest risk-bearing organisation'],
+        ['95%', 'Accuracy of the AI pipeline in a double-blind test I designed, against 66.4% for clinicians'],
+        ['Passed', 'Activation and retention thresholds in the patient pilot (2 doctors, 30 patients): activation ≥90%, day-7 retention ≥40%'],
+        ['0 of ~200', 'Chatbot answers flagged as incorrect by the doctors who reviewed them before release'],
+        ['3 months', 'To build the pilot product, leading the engineering team'],
+        ['0 → 1', 'From a whiteboard and a rough idea to a vision, roadmap and working platform']
+      ]
+    },
     url: null,
     video: null,
-    status: 'In development - NDA'
+    status: 'Head of Product · Confidential'
   },
   {
     id: 'plusplus',
