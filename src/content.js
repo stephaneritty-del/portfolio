@@ -253,6 +253,15 @@ export const apps = [
       'It\'s not always easy to name what you feel. Ressentis helps you record your emotions, identify them correctly, work through difficult moments, and get recaps to understand your emotional patterns.',
     tags: ['AI', 'Mental health', 'Journaling'],
     url: 'https://ressentis.vercel.app/',
+    builtWith: 'Claude Opus 5.5',
+    build: [
+      'I wanted to see whether I could build a lasting habit of logging feelings, and help myself put the right words on them. I have ADHD, and pointing to exactly what I feel is sometimes hard.',
+      'The best part was turning emotions into a map: placing each one in space as a vector, based on scientific papers about how emotions relate to each other. I learned a lot about emotions doing it.'
+    ],
+    learned: [
+      ['Retention is the hard part, and learning about yourself is what makes it stick.', 'Stickiness was the main goal. I kept using it because it taught me a lot about myself.'],
+      ['Seeing where you spend your time emotionally lets you act on it.', 'The map showed me the emotional space I tend to live in most, and that made it something I could act on.']
+    ],
     video: null,
     status: 'Prototype'
   },
