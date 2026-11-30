@@ -184,7 +184,7 @@ export const principles = [
 // Shown on the homepage (Work) and on /ai-apps.
 // `slug`: the app's page, /ai-apps/<slug>
 // `tip`: optional how-to-try note shown on the app's page
-// `scope`: optional [area, items] groups, for work that can only be described by what it covers
+// `architecture`: optional diagram (players on top, layers below) with what I owned and the challenge in each part
 // `builtWith`, `build` and `learned`: optional tools line, "How I built it" paragraphs and [lesson, detail] pairs on the app's page
 // `video`: optional mp4/webm URL for preview (autoplay muted loop before clicking); `poster`: its still image
 // An app with a video but no `url` shows only the video (no live demo)
@@ -219,13 +219,20 @@ export const apps = [
     description:
       'Leading product development for a large-scale health platform with interconnected B2B and B2C interfaces. Enterprise dashboard for healthcare providers, patient-facing mobile app, unified semantic layer for health data interoperability, and AI-powered intelligence across both sides. Currently under NDA.',
     tags: ['Health tech', 'Enterprise', 'B2B', 'B2C', 'AI/ML', 'Platform'],
-    // Confidential: the scope shows how much it covers without revealing how
-    scope: [
-      ['Product', ['Vision and mission', 'Strategy and roadmap', 'Medical device regulation (MDR)']],
-      ['Patient app', ['Hook and onboarding', 'Retention', 'Action orchestration', 'Consent']],
-      ['AI', ['LLM harness', 'Agents', 'Voice to text', 'Extraction pipeline']],
-      ['Care team side', ['Doctor dashboards', 'Doctor–patient connection', 'Health data transfer']]
-    ],
+    // Confidential: the diagram shows the shape of the platform and what I owned, not how it works
+    architecture: {
+      players: [
+        { name: 'Doctors and specialists', owned: 'User journeys, dashboards, adoption', challenge: 'Earn a place in a full clinical day' },
+        { name: 'Patient app', owned: 'Hook, onboarding, retention, voice to text', challenge: 'Daily use that lasts' },
+        { name: 'RBO', owned: 'Go-to-market, the value case', challenge: 'Prove value to the organization that pays' }
+      ],
+      layers: [
+        { name: 'Orchestration layer', owned: 'Action orchestration, LLM harness, agents', challenge: 'Every action has to serve two players at once' },
+        { name: 'Consented, structured data space', owned: 'Extraction pipeline, consent, health data transfer, MDR', challenge: 'Data people trust enough to share' }
+      ],
+      across: 'Across all of it: vision and mission, strategy and roadmap.',
+      core: 'The problem behind it all: every interaction has to solve a problem for two players at once, so that both keep coming back.'
+    },
     url: null,
     video: null,
     status: 'In development - NDA'

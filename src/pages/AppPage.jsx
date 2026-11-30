@@ -2,6 +2,33 @@ import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter, { ContactBand } from '../components/SiteFooter.jsx';
 import { apps } from '../content.js';
 
+// The shape of a platform: the players side by side, the shared layers underneath them
+function Block({ name, owned, challenge }) {
+  return (
+    <div className="arch-block">
+      <h3>{name}</h3>
+      <p><span>I owned</span> {owned}</p>
+      <p><span>Challenge</span> {challenge}</p>
+    </div>
+  );
+}
+
+function Architecture({ players, layers, across, core }) {
+  return (
+    <figure className="arch" aria-label="How the platform fits together">
+      <div className="arch-players">
+        {players.map((p) => <Block key={p.name} {...p} />)}
+      </div>
+      {layers.map((l) => (
+        <div key={l.name} className="arch-layer"><Block {...l} /></div>
+      ))}
+      <figcaption>
+        <strong>{core}</strong> {across}
+      </figcaption>
+    </figure>
+  );
+}
+
 // One AI prototype per page, on a single screen: what it is and how it was built on the left,
 // its own live demo in a phone frame on the right.
 export default function AppPage({ slug }) {
@@ -39,19 +66,7 @@ export default function AppPage({ slug }) {
               <p className="app-lead">{app.description}</p>
               {app.tip && <p className="app-tip">{app.tip}</p>}
 
-              {app.scope && (
-                <>
-                  <h2>What it covers</h2>
-                  <div className="app-scope">
-                    {app.scope.map(([area, items]) => (
-                      <div key={area}>
-                        <h3>{area}</h3>
-                        <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              )}
+              {app.architecture && <Architecture {...app.architecture} />}
 
               {app.build && (
                 <>

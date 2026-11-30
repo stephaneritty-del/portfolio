@@ -638,11 +638,21 @@ a:focus-visible, button:focus-visible {
 .app-story strong { color: var(--text); font-weight: 600; }
 .app-story h2 { margin: 18px 0 6px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.2; }
 .app-story .app-tip { max-width: none; color: var(--text); }
-.app-scope { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 4px 0 10px; }
-.app-scope > div { padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-raised); }
-.app-scope h3 { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
-.app-scope ul { margin: 0; padding: 0; list-style: none; }
-.app-scope li { font-size: 15px; line-height: 1.6; color: var(--text); }
+.arch { margin: 4px 0 8px; display: flex; flex-direction: column; gap: 10px; }
+.arch-players { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.arch-players .arch-block:nth-child(2) { border-color: var(--accent); }
+.arch-block { padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg-raised); }
+.arch-layer .arch-block { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 4px 20px; align-items: baseline; background: #26241F; }
+.arch-block h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 19px; font-weight: 500; line-height: 1.2; }
+.arch-layer .arch-block h3 { margin: 0; }
+.arch-block p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.arch-block p + p { margin-top: 4px; }
+.arch-block p span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.arch figcaption { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.arch figcaption strong { color: var(--text); font-weight: 600; }
+@media (max-width: 860px) {
+  .arch-players, .arch-layer .arch-block { grid-template-columns: minmax(0, 1fr); }
+}
 .app-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 6px; }
 .app-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; }
 .app-nav a { color: var(--faint); }
