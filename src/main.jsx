@@ -22,13 +22,16 @@ if (container.hasChildNodes()) {
 const OWNER_KEY = 'sr-owner'
 function isOwner() {
   try {
-    const me = new URLSearchParams(window.location.search).get('me')
+    // ?me=1, and also /me=1 (the "?" is easy to forget when typing it on a phone)
+    const typed = window.location.pathname.match(/^\/\??me=([01])\/?$/)
+    const me = typed ? typed[1] : new URLSearchParams(window.location.search).get('me')
     if (me === '1' || me === '0') {
       if (me === '1') localStorage.setItem(OWNER_KEY, '1')
       else localStorage.removeItem(OWNER_KEY)
       const url = new URL(window.location.href)
       url.searchParams.delete('me')
-      history.replaceState(null, '', url.pathname + url.search + url.hash)
+      if (typed) window.location.replace('/')   // /me=1 is not a page: go to the homepage once marked
+      else history.replaceState(null, '', url.pathname + url.search + url.hash)
       showOwnerNote(me === '1' ? 'Your visits on this browser are no longer counted.' : 'Your visits on this browser are counted again.')
     }
     return localStorage.getItem(OWNER_KEY) === '1'
