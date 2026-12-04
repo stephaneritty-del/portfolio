@@ -381,6 +381,13 @@ a:focus-visible, button:focus-visible {
 .site-footer nav { display: flex; gap: 24px; }
 .site-footer a:hover { color: var(--accent); }
 
+/* Confirmation after ?me=1 / ?me=0 (owner's own browser only) */
+.owner-note {
+  position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translateX(-50%);
+  max-width: calc(100% - 32px); padding: 12px 18px; border: 1px solid var(--accent); border-radius: 12px;
+  background: var(--bg-raised); color: var(--text); font-size: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+}
+
 /* ---------- Case study pages ---------- */
 
 .case-hero {
