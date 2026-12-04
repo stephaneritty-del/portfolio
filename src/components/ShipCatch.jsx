@@ -25,7 +25,7 @@ export function Ship() {
 
 const game = apps.find((a) => a.slug === 'cross-invasion');
 const SIZE = 56;          // ship width in px
-const DODGES = 3;         // it slips away this many times, then lets itself be caught
+const DODGES = 2;         // it slips away twice, then lets itself be caught on the third try
 const CATCH_WINDOW = 5000; // not caught within 5 s of that? it starts dodging again, from zero
 const DODGE_GAP = 600;    // ms between two dodges, so one mouse movement can't use them all
 const SPEED = 1.35;       // px per frame while cruising (25% faster than the first version)
