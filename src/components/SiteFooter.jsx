@@ -10,9 +10,9 @@ export function ContactBand({ intro = false }) {
           <div className="background-text">
             <p className="background-open">The titles changed. The work didn’t.</p>
             <p>
-              Product director, program lead, product owner, portfolio lead, most recently Head of Product: 15+ years
-              building in small and large companies, from Thermo Fisher and Dow to a health start-up and my own AI
-              products.
+              Product director, program lead, product owner, portfolio lead, and most recently Head of Product for an
+              AI-native health platform, built around an LLM companion and agents. 15+ years building in small and large
+              companies, from Thermo Fisher and Dow to my own AI products.
             </p>
             <p className="rugby">
               Like a rugby forward, I put my head where most people wouldn’t put their hands, so the team can move forward.
