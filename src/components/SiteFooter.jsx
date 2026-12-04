@@ -40,7 +40,9 @@ export default function SiteFooter() {
           <a href="/ai-apps">AI prototypes</a>
         </nav>
         <p className="footer-note">
-          Visits are counted anonymously with Vercel Web Analytics and PostHog. No cookies, no personal data, no cross-site tracking.
+          Visits are counted anonymously with Vercel Web Analytics and PostHog. Visitors in Switzerland and the US get one
+          analytics cookie from this site; everyone else gets none. No personal data, no cross-site tracking.{' '}
+          <a href="/?me=1">Don't count my visits</a>.
         </p>
       </footer>
     </>

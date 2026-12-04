@@ -52,8 +52,22 @@ const OWNER = isOwner()
 // Cookieless page-view counting (no consent banner needed)
 if (!OWNER) inject()
 
-// PostHog product analytics, also cookieless: nothing is stored on the visitor's device. PostHog recognizes a visit
-// on its servers from an anonymous hash that changes every day, so journeys across pages still connect.
+// Where analytics cookies need no consent banner: Switzerland (inform and allow opt-out, done in the footer)
+// and the US (opt-out laws). Guessed from the browser's time zone, so no IP lookup is needed to decide.
+// Everywhere else, the EU and UK above all, PostHog runs cookieless and nothing is stored on the device.
+const US_ZONES = /^(America\/(New_York|Detroit|Kentucky\/.+|Indiana\/.+|Chicago|Menominee|North_Dakota\/.+|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak)|Pacific\/Honolulu)$/
+function cookiesAllowed() {
+  try {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+    return zone === 'Europe/Zurich' || US_ZONES.test(zone)
+  } catch (e) {
+    return false
+  }
+}
+
+// PostHog product analytics. With a cookie, PostHog can tell a returning visitor and the country (from the IP,
+// which the project then discards). Without one, it recognizes a visit on its servers from an anonymous hash that
+// changes every day, so journeys across pages still connect.
 // The project key is public by design; Vercel's VITE_POSTHOG_KEY / VITE_POSTHOG_HOST can override it.
 const POSTHOG_KEY = import.meta.env.VITE_POSTHOG_KEY || 'phc_yX7Q9rPy6MV7ZR274L4Vde3XwTWBYHEzvK3berM46Fug'
 if (POSTHOG_KEY && !OWNER) {
@@ -64,7 +78,7 @@ if (POSTHOG_KEY && !OWNER) {
       // Sent through our own subdomain (PostHog managed reverse proxy) so ad blockers don't drop visits
       api_host: import.meta.env.VITE_POSTHOG_HOST || 'https://e.stephaneritty.com',
       ui_host: 'https://eu.posthog.com',
-      cookieless_mode: 'always',
+      ...(cookiesAllowed() ? { persistence: 'localStorage+cookie' } : { cookieless_mode: 'always' }),
       // Screen recordings would break the footer's "no personal data" promise
       disable_session_recording: true
     })
