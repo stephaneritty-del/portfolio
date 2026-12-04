@@ -1,6 +1,7 @@
 import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter, { ContactBand } from '../components/SiteFooter.jsx';
 import ScrollLine from '../components/ScrollLine.jsx';
+import ShipCatch from '../components/ShipCatch.jsx';
 import { EMAIL, apps, cases, heroFacts, beyondProduct, principles } from '../content.js';
 
 const caseTitle = (slug) => cases.find((c) => c.slug === slug).title;
@@ -91,7 +92,7 @@ export default function Home() {
           </ol>
         </section>
 
-        <section id="independent" className="band">
+        <section id="independent" className="band has-ship">
           <div className="section-head">
             <h2 className="display-md">Prototyping with AI</h2>
             <p className="section-note">
@@ -101,6 +102,7 @@ export default function Home() {
               are a few; there are more.
             </p>
           </div>
+          <ShipCatch />
           <ol className="work-list">
             {apps.map((a) => (
               <li key={a.id}>
