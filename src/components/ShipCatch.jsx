@@ -25,7 +25,9 @@ export function Ship() {
 
 const game = apps.find((a) => a.slug === 'cross-invasion');
 const SIZE = 56;          // ship width in px
-const DODGES = 2;         // it slips away this many times, then lets itself be caught
+const DODGES = 3;         // it slips away this many times, then lets itself be caught
+const CATCH_WINDOW = 5000; // not caught within 5 s of that? it starts dodging again, from zero
+const DODGE_GAP = 600;    // ms between two dodges, so one mouse movement can't use them all
 const SPEED = 1.35;       // px per frame while cruising (25% faster than the first version)
 const CALM = 0.75;        // slower once it has stopped dodging, so it can be caught
 const DODGE = 8.75;       // speed of the hop away from the pointer
@@ -42,21 +44,28 @@ export default function ShipCatch({ place = 'homepage', hint = true }) {
     const box = area.current, el = ship.current;
     if (!box || !el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let x = 40, y = 40, vx = SPEED * 0.8, vy = SPEED * 0.6, dodges = 0, raf = 0, last = performance.now();
-    let turnAt = last + Math.random() * TURN_MAX;
+    let turnAt = last + Math.random() * TURN_MAX, lastDodge = 0, catchableSince = 0;
     const cruise = () => (dodges >= DODGES ? CALM : SPEED);
     const onMove = (e) => {
-      if (dodges >= DODGES || e.pointerType !== 'mouse') return;
+      const now = performance.now();
+      if (dodges >= DODGES || e.pointerType !== 'mouse' || now - lastDodge < DODGE_GAP) return;
       const r = el.getBoundingClientRect();
       const dx = r.left + r.width / 2 - e.clientX, dy = r.top + r.height / 2 - e.clientY;
       const d = Math.hypot(dx, dy);
       if (d < 110) {                      // too close: dart away from the pointer
         vx = (dx / d) * DODGE; vy = (dy / d) * DODGE;
-        dodges += 1;
+        // pinned near an edge? flee along it rather than into it
+        const w = box.clientWidth - SIZE, h = box.clientHeight - SIZE * 0.75;
+        if ((x < 60 && vx < 0) || (x > w - 60 && vx > 0)) vx = -vx;
+        if ((y < 45 && vy < 0) || (y > h - 45 && vy > 0)) vy = -vy;
+        dodges += 1; lastDodge = now;
+        if (dodges === DODGES) catchableSince = now;
       }
     };
     const step = (now) => {
       const dt = Math.min(48, now - last) / 16; last = now;
       const w = box.clientWidth - SIZE, h = box.clientHeight - SIZE * 0.75;
+      if (dodges >= DODGES && now - catchableSince > CATCH_WINDOW) dodges = 0;   // missed: start over
       if (now >= turnAt) {                // new random course, same speed
         const angle = Math.random() * Math.PI * 2, s = Math.max(cruise(), Math.hypot(vx, vy));
         vx = Math.cos(angle) * s; vy = Math.sin(angle) * s;
@@ -90,19 +99,33 @@ export default function ShipCatch({ place = 'homepage', hint = true }) {
   );
 }
 
-// A ship circling a link (the "AI prototypes" menu entry). It reverses course at random, every 0-5 s.
+// A ship circling a link (the "AI prototypes" menu entry). It reverses course at random, every 0-5 s,
+// and like the other ship it speeds away from the mouse three times before it can be caught.
 export function OrbitShip({ place = 'menu' }) {
   const ship = useRef(null);
   useEffect(() => {
     const el = ship.current, link = el?.parentElement;
     if (!el || !link || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let a = Math.random() * Math.PI * 2, dir = 1, raf = 0, last = performance.now();
-    let turnAt = last + Math.random() * TURN_MAX;
+    let turnAt = last + Math.random() * TURN_MAX, boost = 0, dodges = 0, lastDodge = 0, catchableSince = 0;
+    const onMove = (e) => {
+      const now = performance.now();
+      if (dodges >= DODGES || e.pointerType !== 'mouse' || now - lastDodge < DODGE_GAP) return;
+      const r = el.getBoundingClientRect();
+      if (Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY) < 60) {
+        boost = 9;                        // a burst of speed around the link
+        dodges += 1; lastDodge = now;
+        if (dodges === DODGES) catchableSince = now;
+      }
+    };
     const step = (now) => {
       const dt = Math.min(48, now - last) / 16; last = now;
+      if (dodges >= DODGES && now - catchableSince > CATCH_WINDOW) dodges = 0;   // missed: start over
       if (now >= turnAt) { dir = -dir; turnAt = now + Math.random() * TURN_MAX; }
       const rx = link.offsetWidth / 2 + 16, ry = 22;          // an oval just outside the link text
-      a += dir * (SPEED / Math.max(rx, ry)) * dt;
+      const pace = boost > 0.3 ? 1 + boost : dodges >= DODGES ? 0.5 : 1;   // burst, then slow and catchable after the third
+      boost *= 0.9;
+      a += dir * (SPEED / Math.max(rx, ry)) * pace * dt;
       const x = link.offsetWidth / 2 + Math.cos(a) * rx, y = link.offsetHeight / 2 + Math.sin(a) * ry;
       // nose along the direction of travel (the ship points up at 0deg)
       const heading = Math.atan2(Math.cos(a) * ry * dir, -Math.sin(a) * rx * dir) * 180 / Math.PI;
@@ -110,7 +133,8 @@ export function OrbitShip({ place = 'menu' }) {
       raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    window.addEventListener('pointermove', onMove);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('pointermove', onMove); };
   }, []);
   return (
     <button type="button" className="orbit-ship" ref={ship} aria-label="Catch the ship to play Cross Invasion"
