@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { apps } from '../content.js';
 import { track } from '../analytics.js';
 
@@ -35,10 +36,6 @@ const TURN_MAX = 5000;    // it picks a new course after a random 0-5 s
 export default function ShipCatch({ place = 'homepage', hint = true }) {
   const area = useRef(null);
   const ship = useRef(null);
-  const overlay = useRef(null);
-  const openedAt = useRef(0);
-  const wasFullscreen = useRef(false);
-  const [playing, setPlaying] = useState(false);
 
   // Drift around the section, bounce off its edges, dodge the pointer a couple of times
   useEffect(() => {
@@ -77,19 +74,83 @@ export default function ShipCatch({ place = 'homepage', hint = true }) {
     return () => { cancelAnimationFrame(raf); window.removeEventListener('pointermove', onMove); };
   }, []);
 
-  const open = (from) => {
-    setPlaying(true);
-    openedAt.current = performance.now();
-    track('game_opened', { app: 'Cross Invasion', from });
-    // Full screen has to be asked for inside the click itself; iPhones do not allow it, so the overlay still fills the screen
-    const el = overlay.current;
-    try { el?.requestFullscreen?.({ navigationUI: 'hide' })?.catch(() => {}); } catch (e) { /* not supported */ }
-  };
+  return (
+    <>
+      <div className="ship-area" ref={area}>
+        <button type="button" className="ship-catch" ref={ship} onClick={() => { track('ship_caught', { place }); playGame(`flying ship, ${place}`); }} aria-label="Catch the ship to play Cross Invasion">
+          <Ship />
+        </button>
+      </div>
+      {hint && <p className="ship-hint">
+        Catch the ship to play <strong>Cross Invasion</strong>, a game I built with my son. Or{' '}
+        <button type="button" className="link-button" onClick={() => playGame(`hint link, ${place}`)}>just start it</button>.
+      </p>}
+
+    </>
+  );
+}
+
+// A ship circling a link (the "AI prototypes" menu entry). It reverses course at random, every 0-5 s.
+export function OrbitShip({ place = 'menu' }) {
+  const ship = useRef(null);
+  useEffect(() => {
+    const el = ship.current, link = el?.parentElement;
+    if (!el || !link || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let a = Math.random() * Math.PI * 2, dir = 1, raf = 0, last = performance.now();
+    let turnAt = last + Math.random() * TURN_MAX;
+    const step = (now) => {
+      const dt = Math.min(48, now - last) / 16; last = now;
+      if (now >= turnAt) { dir = -dir; turnAt = now + Math.random() * TURN_MAX; }
+      const rx = link.offsetWidth / 2 + 16, ry = 22;          // an oval just outside the link text
+      a += dir * (SPEED / Math.max(rx, ry)) * dt;
+      const x = link.offsetWidth / 2 + Math.cos(a) * rx, y = link.offsetHeight / 2 + Math.sin(a) * ry;
+      // nose along the direction of travel (the ship points up at 0deg)
+      const heading = Math.atan2(Math.cos(a) * ry * dir, -Math.sin(a) * rx * dir) * 180 / Math.PI;
+      el.style.transform = `translate(${x - 11}px, ${y - 8}px) rotate(${heading}deg)`;
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  return (
+    <button type="button" className="orbit-ship" ref={ship} aria-label="Catch the ship to play Cross Invasion"
+      onClick={(e) => { e.preventDefault(); e.stopPropagation(); track('ship_caught', { place }); playGame(`flying ship, ${place}`); }}>
+      <Ship />
+    </button>
+  );
+}
+
+// The one game screen of the site. Any ship (or link) opens it with playGame().
+const PLAY = 'cross-invasion:play';
+export function playGame(from) {
+  window.dispatchEvent(new CustomEvent(PLAY, { detail: { from } }));
+}
+
+export function GameOverlay() {
+  const overlay = useRef(null);
+  const openedAt = useRef(0);
+  const wasFullscreen = useRef(false);
+  const [playing, setPlaying] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
   const close = () => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     setPlaying(false);
     track('game_closed', { app: 'Cross Invasion', seconds_played: Math.round((performance.now() - openedAt.current) / 1000) });
   };
+
+  useEffect(() => {
+    setMounted(true);
+    const onPlay = (e) => {
+      setPlaying(true);
+      openedAt.current = performance.now();
+      track('game_opened', { app: 'Cross Invasion', from: e.detail?.from });
+      // Still inside the visitor's click, so full screen is allowed; iPhones refuse it and the overlay fills the screen instead
+      try { overlay.current?.requestFullscreen?.({ navigationUI: 'hide' })?.catch(() => {}); } catch (err) { /* not supported */ }
+    };
+    window.addEventListener(PLAY, onPlay);
+    return () => window.removeEventListener(PLAY, onPlay);
+  }, []);
 
   useEffect(() => {
     if (!playing) return;
@@ -109,31 +170,17 @@ export default function ShipCatch({ place = 'homepage', hint = true }) {
     };
   }, [playing]);
 
-  return (
-    <>
-      <div className="ship-area" ref={area} aria-hidden={playing}>
-        <button type="button" className="ship-catch" ref={ship} onClick={() => { track('ship_caught', { place }); open(`flying ship, ${place}`); }} aria-label="Catch the ship to play Cross Invasion">
-          <Ship />
-        </button>
+  if (!mounted) return null;   // browser only: the page is pre-rendered without it
+  return createPortal(
+    <div className="game-overlay" ref={overlay} hidden={!playing} role="dialog" aria-modal="true" aria-label="Cross Invasion">
+      <div className="game-bar">
+        <button type="button" onClick={close}><span aria-hidden="true">←</span> Back to Stephane's portfolio</button>
       </div>
-      {hint && <p className="ship-hint">
-        Catch the ship to play <strong>Cross Invasion</strong>, a game I built with my son. Or{' '}
-        <button type="button" className="link-button" onClick={() => open(`hint link, ${place}`)}>just start it</button>.
-      </p>}
-
-      <div className="game-overlay" ref={overlay} hidden={!playing} role="dialog" aria-modal="true" aria-label="Cross Invasion">
-        <div className="game-bar">
-          <button type="button" onClick={close}><span aria-hidden="true">←</span> Back to Stephane's portfolio</button>
-        </div>
-        {playing && (
-          <iframe
-            src={game.url}
-            title="Cross Invasion"
-            allow="autoplay; fullscreen; accelerometer; gyroscope"
-            onLoad={(e) => e.currentTarget.focus()}
-          />
-        )}
-      </div>
-    </>
+      {playing && (
+        <iframe src={game.url} title="Cross Invasion" allow="autoplay; fullscreen; accelerometer; gyroscope"
+          onLoad={(e) => e.currentTarget.focus()} />
+      )}
+    </div>,
+    document.body
   );
 }

@@ -1,6 +1,5 @@
 import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter, { ContactBand } from '../components/SiteFooter.jsx';
-import ShipCatch from '../components/ShipCatch.jsx';
 import { apps } from '../content.js';
 
 // The list of AI prototypes; each card opens that prototype's own page (AppPage).
@@ -9,7 +8,7 @@ export default function AppsPage() {
     <>
       <SiteHeader className="page-header" />
       <main>
-        <header className="case-hero has-ship">
+        <header className="case-hero">
           <p className="kicker">Prototyping with AI</p>
           <h1 className="display-lg">The environment changes. <em>I still build.</em></h1>
           <p className="lead">
@@ -18,7 +17,6 @@ export default function AppsPage() {
             some just for the pleasure of it. Most are prototypes, and these are only a few. Open one to try it on your
             phone or desktop.
           </p>
-          <ShipCatch place="AI prototypes page" />
         </header>
 
         <section className="band">
