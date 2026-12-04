@@ -79,7 +79,7 @@ export function startTracking() {
 
   // Homepage: how far down people get (a section counts as reached once its heading is fully on screen)
   if (path === '/') {
-    ['work', 'how', 'independent', 'background', 'contact'].forEach((id) =>
+    ['work', 'how', 'independent', 'contact'].forEach((id) =>
       onceVisible(document.querySelector(`#${id} h2`), 1, () =>
         track('section_viewed', { section: id, seconds_on_page: secondsSince(start) })
       )

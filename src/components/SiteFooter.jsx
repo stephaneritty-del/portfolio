@@ -1,10 +1,24 @@
 import { EMAIL, LINKEDIN } from '../content.js';
 
-export function ContactBand() {
+// The closing block of every page. On the homepage (`intro`) it also says who you are about to contact.
+export function ContactBand({ intro = false }) {
   return (
-    <section id="contact" className="contact-band">
+    <section id="contact" className={`contact-band${intro ? ' has-intro' : ''}`}>
       <div className="contact-text">
-        <h2 className="display-md">Contact</h2>
+        <h2 className="display-md">Let’s talk</h2>
+        {intro && (
+          <div className="background-text">
+            <p className="background-open">The titles changed. The work didn’t.</p>
+            <p>
+              Product director, program lead, product owner, portfolio lead, most recently Head of Product: 15+ years
+              building in small and large companies, from Thermo Fisher and Dow to a health start-up and my own AI
+              products.
+            </p>
+            <p className="rugby">
+              Like a rugby forward, I put my head where most people wouldn’t put their hands, so the team can move forward.
+            </p>
+          </div>
+        )}
         <p className="lead">Email is the fastest way to reach me.</p>
       </div>
       <div className="button-row">

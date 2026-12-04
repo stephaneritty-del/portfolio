@@ -351,6 +351,9 @@ a:focus-visible, button:focus-visible {
 .background-text p:last-child { margin-bottom: 0; }
 
 .contact-text { display: flex; flex-direction: column; gap: 12px; }
+/* homepage: the short background sits under the heading, the buttons line up with the last line */
+.contact-band.has-intro { align-items: flex-end; }
+.contact-band.has-intro .background-text { margin: 12px 0 8px; }
 
 
 /* ---------- Contact + footer ---------- */

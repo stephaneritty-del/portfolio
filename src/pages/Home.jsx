@@ -126,22 +126,7 @@ export default function Home() {
           <p className="section-more"><a href="/ai-apps">Try them in the browser</a></p>
         </section>
 
-        <section id="background" className="band background">
-          <h2 className="display-md section-title">Background</h2>
-          <div className="background-text">
-            <p className="background-open">The titles changed. The work didn’t.</p>
-            <p>
-              Product director, program lead, product owner, portfolio lead, now Head of Product. Across Thermo Fisher,
-              Dow and my own projects, the job has stayed the same: take something ambiguous and build it into something
-              real.
-            </p>
-            <p className="rugby">
-              Like a rugby forward, I go into the rucks no one wants, so the team can move forward.
-            </p>
-          </div>
-        </section>
-
-        <ContactBand />
+        <ContactBand intro />
       </main>
 
       <SiteFooter />
