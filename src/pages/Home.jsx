@@ -102,7 +102,7 @@ export default function Home() {
               are a few; there are more.
             </p>
           </div>
-          <ShipCatch />
+          <ShipCatch place="homepage" />
           <ol className="work-list">
             {apps.map((a) => (
               <li key={a.id}>

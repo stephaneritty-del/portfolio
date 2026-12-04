@@ -25,9 +25,14 @@ export function Ship() {
 const game = apps.find((a) => a.slug === 'cross-invasion');
 const SIZE = 56;          // ship width in px
 const DODGES = 2;         // it slips away this many times, then lets itself be caught
+const SPEED = 1.35;       // px per frame while cruising (25% faster than the first version)
+const CALM = 0.75;        // slower once it has stopped dodging, so it can be caught
+const DODGE = 8.75;       // speed of the hop away from the pointer
+const TURN_MAX = 5000;    // it picks a new course after a random 0-5 s
 
-// A small ship drifting through the section. Catch it and Cross Invasion opens full screen.
-export default function ShipCatch() {
+// A small ship drifting through its section. Catch it and Cross Invasion opens full screen.
+// `place` names where it flies (for analytics); `hint` adds the plain-text way in under it.
+export default function ShipCatch({ place = 'homepage', hint = true }) {
   const area = useRef(null);
   const ship = useRef(null);
   const overlay = useRef(null);
@@ -39,25 +44,31 @@ export default function ShipCatch() {
   useEffect(() => {
     const box = area.current, el = ship.current;
     if (!box || !el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let x = 40, y = 40, vx = 0.9, vy = 0.6, dodges = 0, raf = 0, last = performance.now();
+    let x = 40, y = 40, vx = SPEED * 0.8, vy = SPEED * 0.6, dodges = 0, raf = 0, last = performance.now();
+    let turnAt = last + Math.random() * TURN_MAX;
+    const cruise = () => (dodges >= DODGES ? CALM : SPEED);
     const onMove = (e) => {
       if (dodges >= DODGES || e.pointerType !== 'mouse') return;
       const r = el.getBoundingClientRect();
       const dx = r.left + r.width / 2 - e.clientX, dy = r.top + r.height / 2 - e.clientY;
       const d = Math.hypot(dx, dy);
       if (d < 110) {                      // too close: dart away from the pointer
-        vx = (dx / d) * 7; vy = (dy / d) * 7;
+        vx = (dx / d) * DODGE; vy = (dy / d) * DODGE;
         dodges += 1;
       }
     };
     const step = (now) => {
       const dt = Math.min(48, now - last) / 16; last = now;
       const w = box.clientWidth - SIZE, h = box.clientHeight - SIZE * 0.75;
+      if (now >= turnAt) {                // new random course, same speed
+        const angle = Math.random() * Math.PI * 2, s = Math.max(cruise(), Math.hypot(vx, vy));
+        vx = Math.cos(angle) * s; vy = Math.sin(angle) * s;
+        turnAt = now + Math.random() * TURN_MAX;
+      }
       x += vx * dt; y += vy * dt;
       if (x < 0 || x > w) { vx = -vx; x = Math.max(0, Math.min(w, x)); }
       if (y < 0 || y > h) { vy = -vy; y = Math.max(0, Math.min(h, y)); }
-      const speed = Math.hypot(vx, vy), cruise = dodges >= DODGES ? 0.6 : 1.1;
-      if (speed > cruise) { vx *= 0.92; vy *= 0.92; }   // calm down after a dodge
+      if (Math.hypot(vx, vy) > cruise()) { vx *= 0.92; vy *= 0.92; }   // calm down after a dodge
       el.style.transform = `translate(${x}px, ${y}px) rotate(${Math.max(-20, Math.min(20, vx * 6))}deg)`;
       raf = requestAnimationFrame(step);
     };
@@ -101,14 +112,14 @@ export default function ShipCatch() {
   return (
     <>
       <div className="ship-area" ref={area} aria-hidden={playing}>
-        <button type="button" className="ship-catch" ref={ship} onClick={() => { track('ship_caught'); open('flying ship'); }} aria-label="Catch the ship to play Cross Invasion">
+        <button type="button" className="ship-catch" ref={ship} onClick={() => { track('ship_caught', { place }); open(`flying ship, ${place}`); }} aria-label="Catch the ship to play Cross Invasion">
           <Ship />
         </button>
       </div>
-      <p className="ship-hint">
+      {hint && <p className="ship-hint">
         Catch the ship to play <strong>Cross Invasion</strong>, a game I built with my son. Or{' '}
-        <button type="button" className="link-button" onClick={() => open('hint link')}>just start it</button>.
-      </p>
+        <button type="button" className="link-button" onClick={() => open(`hint link, ${place}`)}>just start it</button>.
+      </p>}
 
       <div className="game-overlay" ref={overlay} hidden={!playing} role="dialog" aria-modal="true" aria-label="Cross Invasion">
         <div className="game-bar">
