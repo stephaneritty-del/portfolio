@@ -11,7 +11,7 @@ export function ContactBand({ intro = false }) {
             <p className="background-open">The titles changed. The work didn’t.</p>
             <p>
               Product director, program lead, product owner, portfolio lead, and most recently Head of Product for an
-              AI-native health platform, built around an LLM companion and agents. 15+ years building in small and large
+              AI-native health platform, built around an LLM companion and agentic orchestration. 15+ years building in small and large
               companies, from Thermo Fisher and Dow to my own AI products.
             </p>
             <p className="rugby">
