@@ -691,7 +691,7 @@ a:focus-visible, button:focus-visible {
 .results { display: flex; flex-direction: column; gap: 10px; }
 .app-story .results-intro { margin: 0; font-size: 15px; color: var(--text); font-weight: 600; }
 .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-.arch-layer.result-row .arch-block { grid-template-columns: 170px 1fr 1.25fr; padding-top: 10px; padding-bottom: 10px; }
+.arch-layer.result-row .arch-block { grid-template-columns: 140px 1fr 1fr; padding-top: 10px; padding-bottom: 10px; }
 .app-story .result-row .result-value { display: block; margin: 0; font-size: 26px; }
 @media (max-width: 860px) { .arch-layer.result-row .arch-block { grid-template-columns: minmax(0, 1fr); } }
 .result-value { display: block; margin-bottom: 4px; font-family: var(--serif); font-size: 34px; line-height: 1.05; color: var(--accent); }

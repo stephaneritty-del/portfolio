@@ -240,7 +240,7 @@ export const apps = [
       deliverables: [
         {
           name: 'Pilot product',
-          delivered: 'Built with the engineering team I led: patient data compliant with GDPR and Swiss data-protection law, and a chatbot harness',
+          delivered: 'Led the engineering team through hard calls, with almost no time for user research: GDPR- and Swiss-law-compliant patient data, a chatbot harness',
           value: '3 months',
           result: 'From a whiteboard to a pilot product: an AI companion'
         },
@@ -248,11 +248,11 @@ export const apps = [
           name: 'AI data pipeline',
           delivered: 'Scope, KPIs and validation of a pipeline that turns a graveyard of PDFs into structured health data',
           value: '>10x',
-          result: 'Productivity at Switzerland\'s largest RBO; 95% accuracy in a double-blind test I designed and ran, approved by the customer\'s CMO (clinicians: 66.4%)'
+          result: 'Productivity at Switzerland\'s largest RBO; 95% accuracy in a double-blind test I ran, approved by the customer\'s CMO (clinicians: 66.4%)'
         },
         {
           name: 'Prototype suite',
-          delivered: 'Four fully working prototypes built with Claude Code: patient app, doctor dashboard, auto-filled intake forms, onboarding hooks to cut acquisition cost',
+          delivered: 'Working prototypes built with Claude Code: patient app, doctor dashboard, auto-filled intake forms, one-click consent to share, logging in a few taps or by voice, an onboarding hack to cut acquisition cost',
           value: 'CEO won over',
           result: 'A large HMO\'s CEO was hooked, and the company set a new direction'
         }
