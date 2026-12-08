@@ -280,7 +280,7 @@ export const apps = [
     url: 'https://ressentis.vercel.app/',
     builtWith: 'Claude Opus 5.5',
     build: [
-      'I wanted to see whether I could build a lasting habit of logging feelings, and help myself put the right words on them. I have ADHD, and pointing to exactly what I feel is sometimes hard.',
+      'I wanted to see whether I could build a lasting habit of logging feelings, and help myself put the right words on them. Pointing to exactly what I feel is sometimes hard.',
       'The best part was turning emotions into a map: placing each one in space as a vector, based on scientific papers about how emotions relate to each other. I learned a lot about emotions doing it.'
     ],
     learned: [
