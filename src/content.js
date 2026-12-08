@@ -185,8 +185,8 @@ export const principles = [
     label: 'Connected Health Platform'
   },
   {
-    title: 'Hand over a position, not just a product.',
-    text: 'With almost no time for user research, I made hard calls fast. In nine months the company got a pilot product, a data pipeline at >10x productivity, a large HMO on board, and a clear product to build next.',
+    title: 'Turn an intuition into a strategy.',
+    text: 'The health start-up began with an intuition, not a plan: put people\'s health records in their own hands and the system gets better. No vision, strategy or roadmap yet. I built all three, and in nine months the company got a pilot product, a data pipeline at >10x productivity, a large HMO on board, and a clear product to build next.',
     href: '/ai-apps/connected-health-platform',
     label: 'Connected Health Platform'
   }
