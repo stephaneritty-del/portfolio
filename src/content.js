@@ -253,7 +253,7 @@ export const apps = [
     title: 'Cross Invasion',
     subtitle: 'Co-created with my son',
     description:
-      'A fun arcade game I built with my son, and we keep developing it together.',
+      'A fun arcade game I built with my son, made to be played on a phone. We keep developing it together.',
     tags: ['Game design', 'Multiplayer', 'Family project'],
     url: 'https://plusplusinvasion.vercel.app/?lang=en',
     builtWith: 'Claude Opus 5',
@@ -265,7 +265,7 @@ export const apps = [
       ['A simple game is the hardest product test.', 'Space Invaders-simple, no story to lean on: making it fun and making players come back is pure practice of hooks, activation and retention.'],
       ['The hardest part is coming back to it as if for the first time.', 'After hundreds of rounds you can no longer feel what a new player feels.']
     ],
-    tip: 'Turn the sound on and play a few rounds, not just one. It starts simple and gets better wave after wave, as new stunts, bonuses and bosses come in.',
+    tip: 'Best on your phone, sound on. Play a few rounds, not just one. It starts simple and gets better wave after wave, as new stunts, bonuses and bosses come in.',
     video: null, // Add gameplay video here to catch attention!
     status: 'In development'
   },
