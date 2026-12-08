@@ -231,15 +231,15 @@ export const apps = [
         { name: 'Orchestration layer', owned: 'Records-grounded chatbot, behavioural framework, AI safety', challenge: 'Every action has to serve two players at once' },
         { name: 'Consented, structured data space', owned: 'AI pipeline scope, KPIs and validation; MDR line; privacy by design', challenge: 'Data people trust enough to share' }
       ],
-      across: 'Across it all, I owned the company and product vision and strategy, and the roadmap.',
-      core: 'The problem behind it all: every interaction has to solve a problem for two players at once, so that both keep coming back.'
+      across: 'Across it all, I owned the vision, strategy and roadmap.',
+      core: 'Every interaction has to solve a problem for two players at once, so both keep coming back.'
     },
     results: {
       intro: 'Head of Product, Feb – Nov 2026. Results before launch, from the managed-care pilot and validation tests.',
       items: [
-        ['>10x', 'Productivity on manual patient data gathering, in the pilot with Switzerland\'s largest risk-bearing organisation'],
-        ['95%', 'Accuracy of the AI pipeline in a double-blind test I designed, against 66.4% for clinicians'],
         ['3 months', 'To build the pilot product, leading the engineering team: patient data compliant with GDPR and Swiss data-protection law, and a chatbot harness'],
+        ['>10x', 'Productivity for Switzerland\'s largest risk-bearing organisation: the AI pipeline turned a graveyard of PDFs into structured health data, with 95% accuracy in a double-blind test I designed (clinicians: 66.4%)'],
+        ['4 prototypes', 'Fully working: patient app, doctor dashboard, auto-filled intake forms, and onboarding hooks to cut acquisition cost. They won over the CEO of a large HMO and set the company\'s new direction'],
         ['0 → 1', 'From a whiteboard and a rough idea to a vision, roadmap and working platform']
       ]
     },
