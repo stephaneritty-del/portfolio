@@ -248,7 +248,7 @@ export const apps = [
           name: 'AI data pipeline',
           delivered: 'Scope, KPIs and validation of a pipeline that turns a graveyard of PDFs into structured health data',
           value: '>10x',
-          result: 'Productivity for Switzerland\'s largest risk-bearing organisation; 95% accuracy in a double-blind test I designed (clinicians: 66.4%)'
+          result: 'Productivity at Switzerland\'s largest RBO; 95% accuracy in a double-blind test I designed and ran, approved by the customer\'s CMO (clinicians: 66.4%)'
         },
         {
           name: 'Prototype suite',
