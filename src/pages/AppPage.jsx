@@ -31,19 +31,20 @@ function Architecture({ players, layers, across, core }) {
   );
 }
 
-// Headline results, as big numbers with a line of context each
-function Results({ intro, items }) {
+// Results, one row per deliverable: what was delivered, then what it achieved (big number first)
+function Results({ intro, deliverables }) {
   return (
     <div className="results">
       <p className="results-intro">{intro}</p>
-      <div className="results-grid">
-        {items.map(([value, label]) => (
-          <div key={value} className="arch-block">
-            <span className="result-value">{value}</span>
-            <p>{label}</p>
+      {deliverables.map((d) => (
+        <div key={d.name} className="arch-layer result-row">
+          <div className="arch-block">
+            <h3>{d.name}</h3>
+            <p><span>Delivered</span> {d.delivered}</p>
+            <p><span>Result</span> <strong className="result-value">{d.value}</strong> {d.result}</p>
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
   );
 }

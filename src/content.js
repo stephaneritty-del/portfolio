@@ -235,12 +235,27 @@ export const apps = [
       core: 'Every interaction has to solve a problem for two players at once, so both keep coming back.'
     },
     results: {
-      intro: 'Head of Product, Feb – Nov 2026. Results before launch, from the managed-care pilot and validation tests.',
-      items: [
-        ['3 months', 'To build the pilot product, leading the engineering team: patient data compliant with GDPR and Swiss data-protection law, and a chatbot harness'],
-        ['>10x', 'Productivity for Switzerland\'s largest risk-bearing organisation: the AI pipeline turned a graveyard of PDFs into structured health data, with 95% accuracy in a double-blind test I designed (clinicians: 66.4%)'],
-        ['4 prototypes', 'Fully working: patient app, doctor dashboard, auto-filled intake forms, and onboarding hooks to cut acquisition cost. They won over the CEO of a large HMO and set the company\'s new direction'],
-        ['0 → 1', 'From a whiteboard and a rough idea to a vision, roadmap and working platform']
+      intro: 'Head of Product, Feb – Nov 2026: from a whiteboard to a working platform. Results before launch, from the managed-care pilot and validation tests.',
+      // One row per deliverable: what was delivered, then what it achieved
+      deliverables: [
+        {
+          name: 'Pilot product',
+          delivered: 'Built with the engineering team I led: patient data compliant with GDPR and Swiss data-protection law, and a chatbot harness',
+          value: '3 months',
+          result: 'From kick-off to a working pilot product'
+        },
+        {
+          name: 'AI data pipeline',
+          delivered: 'Scope, KPIs and validation of a pipeline that turns a graveyard of PDFs into structured health data',
+          value: '>10x',
+          result: 'Productivity for Switzerland\'s largest risk-bearing organisation; 95% accuracy in a double-blind test I designed (clinicians: 66.4%)'
+        },
+        {
+          name: 'Prototype suite',
+          delivered: 'Four fully working prototypes built with Claude Code: patient app, doctor dashboard, auto-filled intake forms, onboarding hooks to cut acquisition cost',
+          value: 'CEO won over',
+          result: 'A large HMO\'s CEO was hooked, and the company set a new direction'
+        }
       ]
     },
     url: null,
