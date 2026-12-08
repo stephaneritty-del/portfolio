@@ -207,7 +207,7 @@ export const apps = [
     learned: [
       ['Structure beats model power.', 'A clear place for each part of the app, and one change at a time, let a model of that generation build something real.'],
       ['With AI, the hard part is the trajectory, not the code.', 'The tool will happily rewrite everything. Holding the product\'s direction stays a human job.'],
-      ['I was its first user.', 'It showed I react to FODMAPs (I knew, but love onion and garlic too much) and, a surprise, that I am lactose intolerant: it explained my inflammation as a kid.']
+      ['I was its first user.', 'It found two food intolerances I had lived with since childhood. One I knew and ignored: I love onion and garlic too much.']
     ],
     video: null, // Add video URL here (e.g., '/videos/vitaleat-demo.mp4')
     status: 'Prototype'
