@@ -648,7 +648,7 @@ a:focus-visible, button:focus-visible {
 }
 .app-screen-solo { grid-template-columns: minmax(0, 1fr); }
 .app-screen-solo .app-info { max-width: 1120px; }
-.app-info { display: flex; flex-direction: column; gap: 16px; max-width: 820px; }
+.app-info { display: flex; flex-direction: column; gap: 16px; max-width: 820px; align-self: start; }
 /* Short laptop screens: tighten so the longest story still fits beside the phone */
 @media (max-height: 820px) and (min-width: 861px) {
   .app-screen { --app-h: calc(100svh - 92px - 40px); padding: 20px var(--pad); }
