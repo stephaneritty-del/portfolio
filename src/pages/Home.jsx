@@ -85,7 +85,7 @@ export default function Home() {
                 <span className="practice-num">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="practice-title">{p.title}</h3>
                 <p className="practice-text">
-                  {p.text} <a href={`/work/${p.slug}`}>{caseTitle(p.slug)}</a>
+                  {p.text} <a href={p.href || `/work/${p.slug}`}>{p.label || caseTitle(p.slug)}</a>
                 </p>
               </li>
             ))}

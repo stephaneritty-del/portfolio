@@ -177,6 +177,18 @@ export const principles = [
     title: 'Write down what went wrong.',
     text: 'Adherence adoption was slower than planned, and I lost the argument for more lead-generation budget. The Dow platform stopped before launch; I had underestimated the internal politics.',
     slug: 'b2b2c-platform'
+  },
+  {
+    title: 'Let a working prototype make the case.',
+    text: 'At a health data start-up I built working prototypes with Claude Code: patient app, doctor dashboard, auto-filled intake forms. A large HMO\'s CEO was hooked, and the company set a new, safer direction.',
+    href: '/ai-apps/connected-health-platform',
+    label: 'Connected Health Platform'
+  },
+  {
+    title: 'Hand over a position, not just a product.',
+    text: 'With almost no time for user research, I made hard calls fast. In nine months the company got a pilot product, a data pipeline at >10x productivity, a large HMO on board, and a clear product to build next.',
+    href: '/ai-apps/connected-health-platform',
+    label: 'Connected Health Platform'
   }
 ];
 
