@@ -202,11 +202,12 @@ export const apps = [
     builtWith: 'Google AI Studio, Gemini 2.5 Flash',
     build: [
       'I built VitalEat in Google AI Studio with Gemini 2.5 Flash, at a time when building a real app with AI was still hard.',
-      'Every change I asked for, the AI rewrote the whole app. Anything that already worked could quietly break with the next request, so keeping the product heading in one direction, instead of drifting with each prompt, took constant attention.'
+      'Each change I asked for, the AI rewrote the whole app, and what worked could break with the next request.'
     ],
     learned: [
-      ['Structure beats model power.', 'A strong file structure and discipline, with a clear place for each part of the app and one change at a time, let a model of that generation build something real.'],
-      ['With AI, the hard part is the trajectory, not the code.', 'The tool will happily rewrite everything. Knowing where the product is going, and holding it there, stays a human job.']
+      ['Structure beats model power.', 'A clear place for each part of the app, and one change at a time, let a model of that generation build something real.'],
+      ['With AI, the hard part is the trajectory, not the code.', 'The tool will happily rewrite everything. Holding the product\'s direction stays a human job.'],
+      ['I was its first user.', 'It showed I react to FODMAPs (I knew, but love onion and garlic too much) and, a surprise, that I am lactose intolerant: it explained my inflammation as a kid.']
     ],
     video: null, // Add video URL here (e.g., '/videos/vitaleat-demo.mp4')
     status: 'Prototype'
@@ -257,11 +258,11 @@ export const apps = [
     url: 'https://plusplusinvasion.vercel.app/?lang=en',
     builtWith: 'Claude Opus 5',
     build: [
-      'My first game. The code was not the hard part; the gameplay was. It has to hook you from the first second to the end of a game, with progression and depth, while staying true to the game\'s idea and philosophy. I played it a lot to get the feel of it and tune it.',
-      'The depth is largely there, including a Pokémon-style market of ships with unique abilities. Some friction remains and some parts need fleshing out; with more time I will take it to the end point I have in mind. The goal was to learn to build a game, and to feel the pain of it.'
+      'My first game. The code was not the hard part; the gameplay was: hooking you from the first second to the end of a game, with progression and depth, while staying true to the game\'s idea. I played it a lot to tune it.',
+      'The depth is largely there, including a Pokémon-style market of ships with unique abilities, and some parts still need work. The goal was to learn to build a game, and to feel the pain of it.'
     ],
     learned: [
-      ['Hooking players is a craft of its own.', 'Each new mechanic has to add depth without betraying the original idea.'],
+      ['A simple game is the hardest product test.', 'Space Invaders-simple, no story to lean on: making it fun and making players come back is pure practice of hooks, activation and retention.'],
       ['The hardest part is coming back to it as if for the first time.', 'After hundreds of rounds you can no longer feel what a new player feels.']
     ],
     tip: 'Turn the sound on and play a few rounds, not just one. It starts simple and gets better wave after wave, as new stunts, bonuses and bosses come in.',
