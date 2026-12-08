@@ -235,14 +235,14 @@ export const apps = [
       core: 'Every interaction has to solve a problem for two players at once, so both keep coming back.'
     },
     results: {
-      intro: 'Head of Product, Feb – Nov 2026: from a whiteboard to a working platform. Results before launch, from the managed-care pilot and validation tests.',
+      intro: 'Head of Product, Feb – Nov 2026. Results before launch, from the managed-care pilot and validation tests.',
       // One row per deliverable: what was delivered, then what it achieved
       deliverables: [
         {
           name: 'Pilot product',
           delivered: 'Built with the engineering team I led: patient data compliant with GDPR and Swiss data-protection law, and a chatbot harness',
           value: '3 months',
-          result: 'From kick-off to a working pilot product'
+          result: 'From a whiteboard to a pilot product: an AI companion'
         },
         {
           name: 'AI data pipeline',
