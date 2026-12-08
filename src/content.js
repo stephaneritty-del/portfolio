@@ -240,7 +240,7 @@ export const apps = [
       deliverables: [
         {
           name: 'Pilot product',
-          delivered: 'Led the engineering team through hard calls, with almost no time for user research: GDPR- and Swiss-law-compliant patient data, a chatbot harness',
+          delivered: 'Led the engineering team through hard calls, with almost no time for user research: GDPR- and Swiss-law-compliant patient data, a chatbot harness on the edge of MDR regulation',
           value: '3 months',
           result: 'From a whiteboard to a pilot product: an AI companion'
         },
@@ -254,7 +254,7 @@ export const apps = [
           name: 'Prototype suite',
           delivered: 'Working prototypes built with Claude Code: patient app, doctor dashboard, auto-filled intake forms, one-click consent to share, logging in a few taps or by voice, an onboarding hack to cut acquisition cost',
           value: 'CEO won over',
-          result: 'A large HMO\'s CEO was hooked, and the company set a new and safer direction'
+          result: 'A large HMO\'s CEO was hooked; the company set a new, safer direction'
         }
       ]
     },

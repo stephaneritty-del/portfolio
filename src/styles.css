@@ -698,6 +698,11 @@ a:focus-visible, button:focus-visible {
 @media (max-width: 860px) { .results-grid { grid-template-columns: minmax(0, 1fr); } }
 /* Laptops: the diagram needs the room the status line used; the intro already says it is confidential */
 @media (max-height: 900px) and (min-width: 861px) { .app-screen-dense .app-meta { display: none; } }
+/* Short laptop screens: tighter result rows so the Results tab stays on one screen */
+@media (max-height: 700px) and (min-width: 861px) {
+  .arch-layer.result-row .arch-block { padding-top: 7px; padding-bottom: 7px; }
+  .app-story .result-row .result-value { font-size: 22px; }
+}
 @media (max-height: 740px) and (min-width: 861px) {
   .tabs { margin-bottom: 4px; }
   .tabs button { padding: 5px 12px; font-size: 13px; }
