@@ -34,8 +34,9 @@ const DODGE = 8.75;       // speed of the hop away from the pointer
 const TURN_MAX = 5000;    // it picks a new course after a random 0-5 s
 
 // A small ship drifting through its section. Catch it and Cross Invasion opens full screen.
-// `place` names where it flies (for analytics); `hint` adds the plain-text way in under it.
-export default function ShipCatch({ place = 'homepage', hint = true }) {
+// `place` names where it flies (for analytics); `hint` adds the plain-text way in under it;
+// `screen` lets it roam the whole visible screen instead of its own section.
+export default function ShipCatch({ place = 'homepage', hint = true, screen = false }) {
   const area = useRef(null);
   const ship = useRef(null);
 
@@ -85,7 +86,7 @@ export default function ShipCatch({ place = 'homepage', hint = true }) {
 
   return (
     <>
-      <div className="ship-area" ref={area}>
+      <div className={`ship-area${screen ? ' ship-area-screen' : ''}`} ref={area}>
         <button type="button" className="ship-catch" ref={ship} onClick={() => { track('ship_caught', { place }); playGame(`flying ship, ${place}`); }} aria-label="Catch the ship to play Cross Invasion">
           <Ship />
         </button>

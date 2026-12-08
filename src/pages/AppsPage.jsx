@@ -1,6 +1,7 @@
 import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter, { ContactBand } from '../components/SiteFooter.jsx';
 import { apps } from '../content.js';
+import ShipCatch from '../components/ShipCatch.jsx';
 
 // The list of AI prototypes; each card opens that prototype's own page (AppPage).
 export default function AppsPage() {
@@ -20,6 +21,8 @@ export default function AppsPage() {
         </header>
 
         <section className="band">
+          {/* Flies across the visible screen, so it stays in view while the visitor scrolls the list */}
+          <ShipCatch place="ai prototypes page" screen />
           <ol className="work-list">
             {apps.map((a) => (
               <li key={a.id}>

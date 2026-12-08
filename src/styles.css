@@ -387,6 +387,7 @@ a:focus-visible, button:focus-visible {
 /* Cross Invasion's ship drifting through the AI section: catch it to play */
 .has-ship { position: relative; }
 .ship-area { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+.ship-area-screen { position: fixed; }
 .ship-catch {
   position: absolute; top: 0; left: 0; width: 56px; height: 41px; padding: 0; border: 0; background: none;
   cursor: crosshair; pointer-events: auto; filter: drop-shadow(0 0 8px rgba(217, 183, 126, 0.55));
