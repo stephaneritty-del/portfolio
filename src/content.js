@@ -252,7 +252,7 @@ export const apps = [
         },
         {
           name: 'Prototype suite',
-          delivered: 'Working prototypes built with Claude Code: patient app, doctor dashboard, auto-filled intake forms, one-click consent to share, logging in a few taps or by voice, an onboarding hack to cut acquisition cost',
+          delivered: 'Working prototypes built with Claude Code: patient app, doctor dashboard, auto-filled intake forms, one-click consent to share, an event log filled in a few taps or by voice, an onboarding hack to cut acquisition cost',
           value: 'CEO won over',
           result: 'A large HMO\'s CEO was hooked; the company set a new, safer direction'
         }
