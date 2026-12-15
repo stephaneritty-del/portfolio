@@ -40,13 +40,14 @@ export default function Portfolio() {
         survived entered the stage-gate.
       </p>
       <p>
-        The VP of product management approved a pilot on the adherence marketplace. Its 20 riskiest assumptions became
+        I presented it to the whole team at a reorganization kick-off, and the VP of product management approved a
+        pilot on the adherence marketplace. Its 20 riskiest assumptions became
         36 test cards, and the tests found two early-adopter niches: virtual pharma companies backed by venture capital,
         and brain-disease drug developers.
       </p>
       <p>
         With six leaders in four years, the layer never became an official department. I trained the project managers
-        in the methods and ran it inside the portfolio. Every project went through it, so risks surfaced early and
+        in the methods, with a playbook and five-day design sprints, and ran it inside the portfolio. Every project went through it, so risks surfaced early and
         projects reached launch faster.
       </p>
 
