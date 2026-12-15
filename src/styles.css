@@ -470,6 +470,21 @@ a:focus-visible, button:focus-visible {
 .prose figure { margin: 36px 0; }
 .prose figure img, .prose figure video { display: block; width: 100%; height: auto; background: #000; }
 .prose figcaption { margin-top: 10px; font-size: 14px; color: var(--faint); }
+/* NPI portfolio: where each project went, by uncertainty and complexity */
+.route-plot { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; gap: 8px 10px; }
+.route-axis { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+.route-axis-y { writing-mode: vertical-rl; transform: rotate(180deg); align-self: center; }
+.route-axis-x { grid-column: 2; justify-self: end; }
+.route-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto auto auto; gap: 6px; }
+.route-cell { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--line-strong); background: var(--bg-raised); }
+.route-cell strong { font-family: var(--serif); font-weight: 500; font-size: 19px; color: var(--text); }
+.route-cell span { font-size: 14px; line-height: 1.4; color: var(--muted); }
+.route-explore { grid-column: 1 / 4; border-color: var(--accent); }
+.route-explore strong { color: var(--accent); }
+.route-ext { grid-column: 1; grid-row: 2 / 4; }
+.route-hybrid { grid-column: 2 / 4; grid-row: 2; }
+.route-plan { grid-column: 2 / 4; grid-row: 3; }
+@media (max-width: 560px) { .route-cell { padding: 10px 12px; } .route-cell strong { font-size: 16px; } .route-cell span { font-size: 13px; } }
 
 .case-section { margin-top: 72px; }
 .case-section:first-child { margin-top: 0; }

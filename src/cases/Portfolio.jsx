@@ -14,6 +14,22 @@ export default function Portfolio() {
         unknown. Predictable projects kept the standard path. The uncertain ones, mostly new services, came into the
         NPI portfolio I ran.
       </p>
+      <figure className="route-map" aria-label="Where each project went, by uncertainty and complexity">
+        <div className="route-plot">
+          <span className="route-axis route-axis-y">Uncertainty ↑</span>
+          <div className="route-grid">
+            <div className="route-cell route-explore"><strong>Innovation layer</strong><span>Tested in small steps, stopped early or passed on</span></div>
+            <div className="route-cell route-ext"><strong>Service extensions</strong><span>Standard path</span></div>
+            <div className="route-cell route-hybrid"><strong>Hybrid</strong><span>Stage-gate plus discovery sprints</span></div>
+            <div className="route-cell route-plan"><strong>Strategic plan projects</strong><span>Standard stage-gate</span></div>
+          </div>
+          <span className="route-axis route-axis-x">Complexity →</span>
+        </div>
+        <figcaption>
+          Each project took a path set by how much was still unknown about its desirability, feasibility and viability,
+          and by how complex it was.
+        </figcaption>
+      </figure>
       <p>
         The gates stayed. Next to them, each project ran discovery work: customer development and jobs-to-be-done
         interviews, a business model canvas, and small tests on the assumptions that would sink the project if they
