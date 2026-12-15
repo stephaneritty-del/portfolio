@@ -216,6 +216,9 @@ a:focus-visible, button:focus-visible {
   margin-bottom: 56px;
 }
 .section-note { margin: 0; font-size: 15px; color: var(--faint); }
+.mcluhan { margin: 0 0 28px; padding-left: 18px; border-left: 2px solid var(--accent); max-width: 720px; }
+.mcluhan p { margin: 0; font-family: var(--serif); font-size: clamp(19px, 2vw, 23px); line-height: 1.35; color: var(--text); }
+.mcluhan cite { display: block; margin-top: 8px; font-style: normal; font-size: 13px; letter-spacing: .04em; color: var(--faint); }
 .section-note strong, .section-head .lead strong { color: var(--text); font-weight: 600; }
 
 /* ---------- The line from the headline's dot to "Shipped." ---------- */

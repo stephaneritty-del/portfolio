@@ -102,6 +102,10 @@ export default function Home() {
               are a few; there are more.
             </p>
           </div>
+          <blockquote className="mcluhan">
+            <p>“Our Age of Anxiety is, in great part, the result of trying to do today’s jobs with yesterday’s tools.”</p>
+            <cite>Attributed to Marshall McLuhan</cite>
+          </blockquote>
           <ShipCatch place="homepage" />
           <ol className="work-list">
             {apps.map((a) => (
