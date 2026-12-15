@@ -46,6 +46,11 @@ export default function Portfolio() {
 
       <h2>A layer between ideas and the PMO</h2>
       <p>
+        My own projects showed the problem. The adherence marketplace had been tried twice before I picked it up, and
+        just-in-time labeling only moved fast because I set up a daily steering committee with executives. Both
+        succeeded, and both needed a workaround. There was no path for uncertain work.
+      </p>
+      <p>
         Most of the portfolio was core, incremental work. Almost nothing came from new business models or adjacent
         markets. Exploring and improving need different rules and different metrics, so instead of bending the PMO, I
         designed a layer between ideas and the PMO: an innovation management office.
