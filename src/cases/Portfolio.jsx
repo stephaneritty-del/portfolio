@@ -28,6 +28,28 @@ export default function Portfolio() {
         than forecasts.
       </p>
 
+      <h2>A layer between ideas and the PMO</h2>
+      <p>
+        Most of the portfolio was core, incremental work. Almost nothing came from new business models or adjacent
+        markets. Exploring and improving need different rules and different metrics, so instead of bending the PMO, I
+        designed a layer between ideas and the PMO: an innovation management office.
+      </p>
+      <p>
+        It handled ideas like a venture-capital portfolio. Each one was tested on desirability, feasibility and
+        viability, with a decision to kill or continue after three days, three weeks and three months. Only what
+        survived entered the stage-gate.
+      </p>
+      <p>
+        The VP of product management approved a pilot on the adherence marketplace. Its 20 riskiest assumptions became
+        36 test cards, and the tests found two early-adopter niches: virtual pharma companies backed by venture capital,
+        and brain-disease drug developers.
+      </p>
+      <p>
+        With six leaders in four years, the layer never became an official department. I trained the project managers
+        in the methods and ran it inside the portfolio. Every project went through it, so risks surfaced early and
+        projects reached launch faster.
+      </p>
+
       <h2>The team</h2>
       <p>
         Five project managers ran the portfolio&apos;s projects. The employee engagement score was 88 out of 100.
