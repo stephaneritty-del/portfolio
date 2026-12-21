@@ -17,9 +17,12 @@ export default function Home() {
         <div className="home-hero-content">
           <p className="kicker">0→1 Builder</p>
           <h1 className="display-xl">
-            Before it's a business, it's a mess. That's where I start<span className="title-dot">.<span className="dot-anchor" /></span>
+            Before it's a portfolio or a product, it's a mess. That's where I start<span className="title-dot">.<span className="dot-anchor" /></span>
           </h1>
           <div className="hero-lead">
+            <p className="lead">
+              I build and run both, and I use AI to do it. In life sciences, where “move fast” means “call legal first.”
+            </p>
             <p className="lead">
               0→1 products, services and businesses — from the first idea to something that works. I take ownership
               beyond the product: customer, business model, product, team and launch.
