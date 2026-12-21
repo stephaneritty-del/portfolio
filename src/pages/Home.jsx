@@ -13,7 +13,7 @@ export default function Home() {
         <div className="home-hero-photo">
           <img src="/portrait.jpg" alt="Stephane Ritty" width="930" height="1410" />
         </div>
-        <SiteHeader className="home-hero-header" />
+        <SiteHeader className="home-hero-header" tracks={false} />
         <div className="home-hero-content">
           <p className="kicker">AI Strategy, Portfolio &amp; Product</p>
           <h1 className="display-xl">
