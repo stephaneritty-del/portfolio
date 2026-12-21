@@ -23,7 +23,7 @@ export default function Home() {
             <p className="lead">
               I build and run portfolios and products, with AI, in life sciences, where “move fast” means “call legal first.”
             </p>
-            <p className="lead">I’ve done it inside Thermo Fisher and Dow, in a health AI start-up, and on my own.</p>
+            <p className="lead">I’ve done it inside Thermo Fisher and Dow, in health AI start-ups, and on my own.</p>
           </div>
           <ul className="hero-proof" aria-label="Results">
             {heroFacts.map(([value, label]) => (
