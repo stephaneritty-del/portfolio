@@ -18,7 +18,7 @@ export const ROLE = 'Head of Product';
 export const heroFacts = [
   ['$70M', 'new revenue in four years, from the portfolio I ran'],
   ['9 months', 'to launch a rental model after ten years of attempts'],
-  ['26 → 5 days', 'process time on a service built in three months']
+  ['95%', 'AI accuracy, against 66.4% for clinicians, in a 20-patient pilot']
 ];
 
 // Case studies. `slug` is the page address: /work/<slug>
@@ -51,18 +51,18 @@ export const cases = [
     component: 'Adherence',
     company: 'Thermo Fisher',
     title: 'A marketplace for medication adherence',
-    line: 'Tried twice internally before I picked it up. Business plan in three months, launched in nine, $20M revenue in year three.',
+    line: 'Tried twice internally before I picked it up. Business plan in three months, launched in nine, built to a $20M Year-3 revenue target.',
     status: 'Launched',
     dek: 'Every pharma company was paying about $2M and a year or more to qualify a single smart-packaging vendor. We qualified the vendors once, for all of them.',
     role: 'Product director and program lead',
     facts: [
       ['3 months', 'to the business plan'],
       ['9 months', 'to launch'],
-      ['$20M', 'revenue in year three'],
+      ['$20M', 'Year-3 revenue target it was built to'],
       ['12', 'people in the cross-functional team']
     ],
     description:
-      'A medication adherence marketplace at Thermo Fisher: tried twice before, launched in nine months, $20M revenue in year three.'
+      'A medication adherence marketplace at Thermo Fisher: tried twice before, launched in nine months, built to a $20M Year-3 revenue target.'
   },
   {
     slug: 'just-in-time-labeling',
@@ -71,7 +71,7 @@ export const cases = [
     component: 'Jit',
     company: 'Thermo Fisher',
     title: 'Just-in-time labeling',
-    line: 'Sales sold a service we didn\'t have into a $10M+, ten-year clinical trial. Built in record time, three months; process time went from 26 days to 5.',
+    line: 'Sales sold a service we didn\'t have into a $30M, ten-year clinical trial. Built in record time, three months; process time went from 26 days to 5.',
     status: 'Launched',
     dek: 'Sales closed a deal for a service we didn\'t have. We had three months to make it real.',
     role: null,
@@ -79,10 +79,10 @@ export const cases = [
       ['3 months', 'from emergency to running service'],
       ['26 → 5 days', 'process time'],
       ['99%+', 'on-time delivery'],
-      ['$10M+', 'ten-year clinical trial contract']
+      ['$30M', 'ten-year clinical trial contract']
     ],
     description:
-      'A just-in-time labeling service sold into a $10M+, ten-year clinical trial before it existed, and built in record time: three months, process time from 26 days to 5.'
+      'A just-in-time labeling service sold into a $30M, ten-year clinical trial before it existed, and built in record time: three months, process time from 26 days to 5.'
   },
   {
     slug: 'rental-business-model',
@@ -186,7 +186,7 @@ export const principles = [
   },
   {
     title: 'Turn an intuition into a strategy.',
-    text: 'The health start-up began with an intuition, not a plan: put people\'s health records in their own hands and the system gets better. No vision, strategy or roadmap yet. I built all three, and in nine months the company got a pilot product, a data pipeline at >10x productivity, a large HMO on board, and a clear product to build next.',
+    text: 'The health start-up began with an intuition, not a plan: put people\'s health records in their own hands and the system gets better. No vision, strategy or roadmap yet. I built all three, and in nine months the company got a pilot product, a data pipeline at >10x productivity, an RFP with a large HMO, and a clear product to build next.',
     href: '/ai-apps/connected-health-platform',
     label: 'Connected Health Platform'
   }

@@ -3,7 +3,7 @@ import CasePage from './pages/CasePage.jsx';
 import AppsPage from './pages/AppsPage.jsx';
 import AppPage from './pages/AppPage.jsx';
 import NotFound from './pages/NotFound.jsx';
-import { cases, apps, ROLE } from './content.js';
+import { cases, apps } from './content.js';
 
 // Every page of the site. prerender.js turns each one into a static HTML file,
 // and main.jsx picks the matching one in the browser.
@@ -11,9 +11,9 @@ export const routes = [
   {
     path: '/',
     file: 'index.html',
-    title: `Stephane Ritty, ${ROLE} | I build what doesn’t exist yet`,
+    title: 'Stephane Ritty | AI Strategy, Portfolio & Product Leader in Life Sciences',
     description:
-      'Stephane Ritty, Head of Product. 0→1 products, services and businesses: $70M of new revenue in four years at Thermo Fisher, a service built in three months, AI prototypes built hands-on.',
+      'AI strategy, portfolio and product. Before it’s a portfolio or a product, it’s a mess. That’s where I start. I’ve done it inside Thermo Fisher and Dow, in a health AI start-up, and on my own.',
     render: () => <Home />
   },
   ...cases.map((c) => ({

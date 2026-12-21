@@ -15,15 +15,15 @@ export default function Home() {
         </div>
         <SiteHeader className="home-hero-header" />
         <div className="home-hero-content">
-          <p className="kicker">0→1 Builder</p>
+          <p className="kicker">AI Strategy, Portfolio &amp; Product</p>
           <h1 className="display-xl">
-            Before it's a portfolio or a product, it's a mess. That's where I start<span className="title-dot">.<span className="dot-anchor" /></span>
+            Before it’s a portfolio or a product, it’s a mess. That’s where I start<span className="title-dot">.<span className="dot-anchor" /></span>
           </h1>
           <div className="hero-lead">
             <p className="lead">
               I build and run both, and I use AI to do it. In life sciences, where “move fast” means “call legal first.”
             </p>
-            <p className="lead">Inside Thermo Fisher and Dow, or on my own, I run the whole thing.</p>
+            <p className="lead">I’ve done it inside Thermo Fisher and Dow, in a health AI start-up, and on my own.</p>
           </div>
           <ul className="hero-proof" aria-label="Results">
             {heroFacts.map(([value, label]) => (
