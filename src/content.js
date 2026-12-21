@@ -399,3 +399,9 @@ export const apps = [
     status: 'Live'
   }
 ];
+
+// The health start-up was a Head of Product role, not a side project: it has its own homepage section
+// and is left out of the AI prototype lists. Its page stays at /ai-apps/connected-health-platform.
+export const PRODUCT_SLUG = 'connected-health-platform';
+export const productRole = apps.find((a) => a.slug === PRODUCT_SLUG);
+export const prototypes = apps.filter((a) => a.slug !== PRODUCT_SLUG);

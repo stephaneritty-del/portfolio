@@ -1,6 +1,6 @@
 import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter, { ContactBand } from '../components/SiteFooter.jsx';
-import { apps } from '../content.js';
+import { prototypes as apps } from '../content.js';
 import ShipCatch from '../components/ShipCatch.jsx';
 
 // The list of AI prototypes; each card opens that prototype's own page (AppPage).

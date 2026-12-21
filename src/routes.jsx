@@ -33,7 +33,7 @@ export const routes = [
   ...apps.map((a) => ({
     path: `/ai-apps/${a.slug}`,
     file: `ai-apps/${a.slug}.html`,
-    title: `${a.title}, an AI prototype | Stephane Ritty`,
+    title: a.slug === 'connected-health-platform' ? `${a.title}, Head of Product | Stephane Ritty` : `${a.title}, an AI prototype | Stephane Ritty`,
     description: `${a.title}: ${a.subtitle}. ${a.description}`.slice(0, 300),
     render: () => <AppPage slug={a.slug} />
   }))

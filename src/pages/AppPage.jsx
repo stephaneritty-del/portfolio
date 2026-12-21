@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter, { ContactBand } from '../components/SiteFooter.jsx';
-import { apps } from '../content.js';
+import { apps, prototypes, PRODUCT_SLUG } from '../content.js';
 
 // The shape of a platform: the players side by side, the shared layers underneath them
 function Block({ name, owned, built, challenge }) {
@@ -75,10 +75,11 @@ function PlatformTabs({ architecture, results }) {
 // One AI prototype per page, on a single screen: what it is and how it was built on the left,
 // its own live demo in a phone frame on the right.
 export default function AppPage({ slug }) {
-  const index = apps.findIndex((a) => a.slug === slug);
-  const app = apps[index];
-  const prev = apps[index - 1]; // none before the first app
-  const next = apps[index + 1]; // none after the last
+  const app = apps.find((a) => a.slug === slug);
+  const isRole = slug === PRODUCT_SLUG; // the Head of Product role: no prototype list around it
+  const index = prototypes.findIndex((a) => a.slug === slug);
+  const prev = isRole ? null : prototypes[index - 1]; // none before the first prototype
+  const next = isRole ? null : prototypes[index + 1]; // none after the last
 
   return (
     <>
@@ -86,7 +87,7 @@ export default function AppPage({ slug }) {
       <main>
         <section className={`app-screen${app.url ? '' : ' app-screen-solo'}${app.architecture ? ' app-screen-dense' : ''}`}>
           <div className="app-info">
-            <p className="kicker"><a href="/ai-apps">AI prototypes</a> · {app.subtitle}</p>
+            <p className="kicker">{isRole ? <a href="/#product">Head of Product</a> : <a href="/ai-apps">AI prototypes</a>} · {app.subtitle}</p>
             <h1 className="app-name">{app.title}</h1>
             <dl className="case-meta app-meta">
               <div>

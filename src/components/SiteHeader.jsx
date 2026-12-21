@@ -7,8 +7,8 @@ export default function SiteHeader({ className = '' }) {
     <header className={`site-header ${className}`}>
       <a href="/" className="site-name">Stephane Ritty</a>
       <nav className="site-nav" aria-label="Main">
-        <a href="/#work">Work</a>
-        <a href="/#how">Building 0→1</a>
+        <a href="/#work">Corporate</a>
+        <a href="/#product">Product</a>
         <span className="nav-orbit">
           <a href="/ai-apps">AI prototypes</a>
           <OrbitShip place="menu" />

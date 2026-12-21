@@ -2,7 +2,7 @@ import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter, { ContactBand } from '../components/SiteFooter.jsx';
 import ScrollLine from '../components/ScrollLine.jsx';
 import ShipCatch from '../components/ShipCatch.jsx';
-import { EMAIL, apps, cases, heroFacts, beyondProduct, principles } from '../content.js';
+import { prototypes, productRole, cases, heroFacts, beyondProduct, principles } from '../content.js';
 
 const caseTitle = (slug) => cases.find((c) => c.slug === slug).title;
 
@@ -34,8 +34,9 @@ export default function Home() {
             ))}
           </ul>
           <div className="button-row">
-            <a href="#work" className="btn btn-light">See the work</a>
-            <a href={`mailto:${EMAIL}`} className="btn btn-outline">Email me</a>
+            <a href="#work" className="btn btn-light">Corporate portfolio</a>
+            <a href="#product" className="btn btn-outline">Head of Product</a>
+            <a href="#independent" className="btn btn-outline">AI prototypes</a>
           </div>
         </div>
       </section>
@@ -44,7 +45,7 @@ export default function Home() {
         <section id="work" className="band work-band">
           <p id="shipped-mark" className="shipped-mark">Shipped.</p>
           <div className="section-head">
-            <h2 className="display-md">Corporate 0→1</h2>
+            <h2 className="display-md">Portfolio &amp; strategy</h2>
             <p className="section-note">
               Inside Thermo Fisher and Dow, with everything a large company brings: finance, legal, operations, politics.
             </p>
@@ -71,24 +72,30 @@ export default function Home() {
           </ol>
         </section>
 
-        <section id="how" className="band">
-          <div className="section-head section-head-stack">
-            <h2 className="display-md">Building 0→1</h2>
-            <p className="lead">
-              <strong>{beyondProduct[0]}</strong> {beyondProduct[1]}
-            </p>
+        <section id="product" className="band">
+          <div className="section-head">
+            <h2 className="display-md">Head of Product</h2>
+            <p className="section-note">Feb – Nov 2026, at a health AI start-up.</p>
           </div>
-          <ol className="practices">
-            {principles.map((p, i) => (
-              <li key={p.title} className="practice">
-                <span className="practice-num">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="practice-title">{p.title}</h3>
-                <p className="practice-text">
-                  {p.text} <a href={p.href || `/work/${p.slug}`}>{p.label || caseTitle(p.slug)}</a>
-                </p>
-              </li>
-            ))}
-          </ol>
+          <a href={`/ai-apps/${productRole.slug}`} className="product-feature">
+            <span className="product-feature-head">
+              <span className="work-type">{productRole.subtitle}</span>
+              <span className="product-feature-title">{productRole.title}</span>
+              <span className="work-line">{productRole.description}</span>
+            </span>
+            <span className="product-feature-results">
+              {productRole.results.deliverables.map((d) => (
+                <span key={d.name} className="product-feature-result">
+                  <span className="product-feature-value">{d.value}</span>
+                  <span className="product-feature-label">{d.name}</span>
+                </span>
+              ))}
+            </span>
+            <span className="work-status product-feature-status">
+              {productRole.status}
+              <span className="work-cta">See my role and results</span>
+            </span>
+          </a>
         </section>
 
         <section id="independent" className="band has-ship">
@@ -107,7 +114,7 @@ export default function Home() {
           </blockquote>
           <ShipCatch place="homepage" />
           <ol className="work-list">
-            {apps.map((a) => (
+            {prototypes.map((a) => (
               <li key={a.id}>
                 <a href={`/ai-apps/${a.slug}`} className="work-row">
                   <span className="work-company">
@@ -127,6 +134,26 @@ export default function Home() {
             ))}
           </ol>
           <p className="section-more"><a href="/ai-apps">Try them in the browser</a></p>
+        </section>
+
+        <section id="how" className="band">
+          <div className="section-head section-head-stack">
+            <h2 className="display-md">Building 0→1</h2>
+            <p className="lead">
+              <strong>{beyondProduct[0]}</strong> {beyondProduct[1]}
+            </p>
+          </div>
+          <ol className="practices">
+            {principles.map((p, i) => (
+              <li key={p.title} className="practice">
+                <span className="practice-num">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="practice-title">{p.title}</h3>
+                <p className="practice-text">
+                  {p.text} <a href={p.href || `/work/${p.slug}`}>{p.label || caseTitle(p.slug)}</a>
+                </p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <ContactBand intro />

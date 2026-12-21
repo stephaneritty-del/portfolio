@@ -855,7 +855,7 @@ a:focus-visible, button:focus-visible {
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .site-name { font-size: 19px; }
-  .site-nav { gap: 18px; font-size: 14px; }
+  .site-nav { gap: 12px; font-size: 14px; flex-wrap: wrap; justify-content: flex-end; row-gap: 4px; }
   .problem-box, .personal-reflection, .lessons-learned, .transformation-outcome { padding: 24px 20px; }
   .phone { padding: 8px; border-radius: 40px; }
   .phone-screen { height: min(78vh, 700px); border-radius: 32px; }
@@ -881,4 +881,35 @@ a:focus-visible, button:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Head of Product: one featured card, wider and more prominent than a work row */
+.product-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  gap: 24px 48px;
+  align-items: start;
+  padding: 40px;
+  border: 1px solid var(--accent);
+  border-radius: 16px;
+  background: var(--bg-raised);
+  transition: background-color .2s ease, transform .2s ease;
+}
+.product-feature:hover, .product-feature:focus-visible { background: #2A2824; transform: translateY(-2px); }
+.product-feature-head { display: flex; flex-direction: column; gap: 10px; }
+.product-feature-head .work-type { margin: 0; }
+.product-feature-title { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.1; }
+.product-feature:hover .product-feature-title { color: var(--accent); }
+.product-feature-results { display: flex; flex-direction: column; gap: 18px; }
+.product-feature-result { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; border-top: 1px solid var(--line-strong); }
+.product-feature-value { font-family: var(--serif); font-size: clamp(24px, 2.4vw, 32px); line-height: 1.05; }
+.product-feature-label { font-size: 13px; color: var(--faint); }
+.product-feature:hover .work-cta, .product-feature:focus-visible .work-cta { background: var(--accent); color: var(--bg); }
+.product-feature:hover .work-cta::after { transform: translateX(4px); }
+@media (max-width: 1100px) {
+  .product-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .product-feature-status { grid-column: 1 / -1; align-items: flex-start; text-align: left; }
+}
+@media (max-width: 860px) {
+  .product-feature { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
 }
