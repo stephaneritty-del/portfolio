@@ -56,8 +56,8 @@ export default function Adherence() {
       <h2>What happened</h2>
       <p>
         We launched nine months after I took over, with a cross-functional team of twelve. Years one and two missed
-        their targets; adoption in clinical trials is slow. Year three reached the $20M revenue target, with gross
-        margin above the division&apos;s target. The company kept the qualification process, so new form factors can
+        their targets; adoption in clinical trials is slow. The service reached its $20M revenue target in year three, after I had left,
+        with gross margin above the division&apos;s target. The company kept the qualification process, so new form factors can
         be added quickly and cheaply.
       </p>
       <p>
