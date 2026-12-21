@@ -16,7 +16,15 @@ function fitHero() {
   const hero = document.querySelector('.home-hero');
   if (!hero) return;
   hero.style.setProperty('--hero-scale', '1');
+  hero.style.setProperty('--hl-fit', '1');
   if (!window.matchMedia(DESKTOP).matches) return;
+  // The headline keeps its three lines on desktop: shrink it until the widest line fits the column.
+  const h1 = hero.querySelector('h1');
+  let fit = 1;
+  while (h1 && h1.scrollWidth > h1.clientWidth + 1 && fit > 0.5) {
+    fit -= 0.02;
+    hero.style.setProperty('--hl-fit', fit.toFixed(2));
+  }
   const limit = window.innerHeight + 1;
   let scale = 1;
   while (hero.offsetHeight > limit && scale > 0.5) {

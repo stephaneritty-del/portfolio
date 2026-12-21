@@ -17,7 +17,8 @@ export default function Home() {
         <div className="home-hero-content">
           <p className="kicker">AI Strategy, Portfolio &amp; Product</p>
           <h1 className="display-xl">
-            Before it’s a business, it’s a mess. That’s where I start<span className="title-dot">.<span className="dot-anchor" /></span>
+            <span className="hl-line">Before it’s a business,</span> <span className="hl-line">it’s a mess.</span>{' '}
+            <span className="hl-line">That’s where I start<span className="title-dot">.<span className="dot-anchor" /></span></span>
           </h1>
           <div className="hero-lead">
             <p className="lead">
@@ -35,7 +36,7 @@ export default function Home() {
           </ul>
           <div className="button-row">
             <a href="#work" className="btn btn-light">Corporate portfolio</a>
-            <a href="#product" className="btn btn-outline">Head of Product</a>
+            <a href="#product" className="btn btn-outline">Product work</a>
             <a href="#independent" className="btn btn-outline">AI prototypes</a>
           </div>
         </div>
