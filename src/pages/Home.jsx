@@ -23,10 +23,6 @@ export default function Home() {
             <p className="lead">
               I build and run both, and I use AI to do it. In life sciences, where “move fast” means “call legal first.”
             </p>
-            <p className="lead">
-              0→1 products, services and businesses — from the first idea to something that works. I take ownership
-              beyond the product: customer, business model, product, team and launch.
-            </p>
             <p className="lead">Inside Thermo Fisher and Dow, or on my own, I run the whole thing.</p>
           </div>
           <ul className="hero-proof" aria-label="Results">
