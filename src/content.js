@@ -180,13 +180,13 @@ export const principles = [
   },
   {
     title: 'Let a working prototype make the case.',
-    text: 'At a health data start-up I built working prototypes with Claude Code: patient app, doctor dashboard, auto-filled intake forms. The prototype made the case, and the company set a new, safer direction.',
+    text: 'At a health data start-up I built working prototypes with Claude Code: patient app, doctor dashboard, auto-filled intake forms. A large HMO\'s CEO was hooked, and the company set a new, safer direction.',
     href: '/ai-apps/connected-health-platform',
     label: 'Connected Health Platform'
   },
   {
     title: 'Turn an intuition into a strategy.',
-    text: 'The health start-up began with an intuition, not a plan: put people\'s health records in their own hands and the system gets better. No vision, strategy or roadmap yet. I built all three, and in nine months the company got a pilot product, a data pipeline, and a clear product to build next.',
+    text: 'The health start-up began with an intuition, not a plan: put people\'s health records in their own hands and the system gets better. No vision, strategy or roadmap yet. I built all three, and in nine months the company got a pilot product, a data pipeline at >10x productivity, a large HMO on board, and a clear product to build next.',
     href: '/ai-apps/connected-health-platform',
     label: 'Connected Health Platform'
   }
@@ -237,7 +237,7 @@ export const apps = [
       players: [
         { name: 'Doctors and specialists', owned: 'The relationship with them; mapped their process; specified their portal and referrals', challenge: 'Less admin and better-prepared patients, in a full clinical day' },
         { name: 'Patient app', owned: 'Product and design: master PRD, six epics, design system', built: 'A fully working app with Claude Code: auto-filled intake forms, doctor dashboard, e-diary, records chatbot…', challenge: 'Turn a hard care journey into single taps' },
-        { name: 'Managed care', owned: 'The strategy to start with them, the pilot scope and KPIs', challenge: 'Structure their health data out of PDFs: the backbone of everything else' }
+        { name: 'Managed care (RBOs)', owned: 'The strategy to start with them, the pilot scope and KPIs, the commercial agreement', challenge: 'Structure their health data out of PDFs: the backbone of everything else' }
       ],
       layers: [
         { name: 'Orchestration layer', owned: 'Records-grounded chatbot, behavioural framework, AI safety', challenge: 'Every action has to serve two players at once' },
@@ -247,7 +247,7 @@ export const apps = [
       core: 'Every interaction has to solve a problem for two players at once, so both keep coming back.'
     },
     results: {
-      intro: 'Head of Product, Feb – Nov 2026. Results before launch, from the pilot and validation tests.',
+      intro: 'Head of Product, Feb – Nov 2026. Results before launch, from the managed-care pilot and validation tests.',
       // One row per deliverable: what was delivered, then what it achieved
       deliverables: [
         {
@@ -259,14 +259,14 @@ export const apps = [
         {
           name: 'AI data pipeline',
           delivered: 'Scope, KPIs and validation of a pipeline that turns a graveyard of PDFs into structured health data',
-          value: null,
-          result: null
+          value: '>10x',
+          result: 'Productivity at Switzerland\'s largest RBO; 95% accuracy in a double-blind test I ran, approved by the customer\'s CMO (clinicians: 66.4%)'
         },
         {
           name: 'Prototype suite',
           delivered: 'Working prototypes built with Claude Code: patient app, doctor dashboard, auto-filled intake forms, one-click consent to share, an event log filled in a few taps or by voice, an onboarding hack to cut acquisition cost',
-          value: null,
-          result: 'The prototype made the case, and the company set a new, safer direction.'
+          value: 'CEO won over',
+          result: 'A large HMO\'s CEO was hooked; the company set a new, safer direction'
         }
       ]
     },

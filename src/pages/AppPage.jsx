@@ -41,9 +41,7 @@ function Results({ intro, deliverables }) {
           <div className="arch-block">
             <h3>{d.name}</h3>
             <p><span>Delivered</span> {d.delivered}</p>
-            {(d.value || d.result) && (
-              <p><span>Result</span> {d.value && <strong className="result-value">{d.value}</strong>} {d.result}</p>
-            )}
+            <p><span>Result</span> <strong className="result-value">{d.value}</strong> {d.result}</p>
           </div>
         </div>
       ))}
