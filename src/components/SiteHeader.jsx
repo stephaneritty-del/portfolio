@@ -18,7 +18,7 @@ export default function SiteHeader({ className = '', tracks = true }) {
             </span>
           </>
         )}
-        <a href="/#contact">Contact</a>
+        <a href="/#contact">Let’s talk</a>
         {CV_URL && (
           <a href={CV_URL} className="btn btn-outline btn-small">CV</a>
         )}
