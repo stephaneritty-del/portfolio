@@ -13,7 +13,7 @@ export const routes = [
     file: 'index.html',
     title: 'Stephane Ritty | AI Strategy, Portfolio & Product Leader in Life Sciences',
     description:
-      'AI strategy, portfolio and product. Before it’s a portfolio or a product, it’s a mess. That’s where I start. I’ve done it inside Thermo Fisher and Dow, in a health AI start-up, and on my own.',
+      'AI strategy, portfolio and product. Before it’s a business, it’s a mess. That’s where I start. I’ve done it inside Thermo Fisher and Dow, in a health AI start-up, and on my own.',
     render: () => <Home />
   },
   ...cases.map((c) => ({

@@ -17,11 +17,11 @@ export default function Home() {
         <div className="home-hero-content">
           <p className="kicker">AI Strategy, Portfolio &amp; Product</p>
           <h1 className="display-xl">
-            Before it’s a portfolio or a product, it’s a mess. That’s where I start<span className="title-dot">.<span className="dot-anchor" /></span>
+            Before it’s a business, it’s a mess. That’s where I start<span className="title-dot">.<span className="dot-anchor" /></span>
           </h1>
           <div className="hero-lead">
             <p className="lead">
-              I build and run both, and I use AI to do it. In life sciences, where “move fast” means “call legal first.”
+              I build and run portfolios and products, with AI, in life sciences, where “move fast” means “call legal first.”
             </p>
             <p className="lead">I’ve done it inside Thermo Fisher and Dow, in a health AI start-up, and on my own.</p>
           </div>
